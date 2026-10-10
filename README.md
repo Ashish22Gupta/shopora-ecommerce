@@ -388,6 +388,6 @@ This project is licensed under the **MIT License** — see the [LICENSE](./LICEN
 
 **Built with ❤️ by Ashish Gupta**
 
-© 2025 Shopora. All rights reserved.
+© 2026 Shopora. All rights reserved.
 
 </div>
