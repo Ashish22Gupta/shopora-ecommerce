@@ -354,12 +354,6 @@ This is a personal learning project, but suggestions and PRs are welcome!
 
 ---
 
-## 📝 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
-
----
-
 ## 🙏 Acknowledgments
 
 - 🖼️ Product images from [Unsplash](https://unsplash.com/)
