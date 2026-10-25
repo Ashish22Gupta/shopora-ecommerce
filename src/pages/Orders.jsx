@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useOrders } from '../context/OrderContext';
+import Icon from '../components/Icon';
 
 const Orders = () => {
   const { orders } = useOrders();
@@ -7,7 +8,7 @@ const Orders = () => {
   if (orders.length === 0) {
     return (
       <div className="w-full max-w-2xl mx-auto px-4 py-20 text-center">
-        <div className="text-7xl mb-6">📦</div>
+        <Icon name="inventory_2" size={72} className="mx-auto mb-6 text-gray-300 dark:text-gray-600" />
         <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">
           No orders yet
         </h1>

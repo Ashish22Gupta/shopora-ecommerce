@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }) => {
 
     return {
       ok: false,
-      message: 'Invalid credentials (try demo@shopora.com / demo123)',
+      message: 'Invalid credentials',
     };
   };
 

@@ -5,6 +5,7 @@ import { useProducts } from '../context/ProductContext';
 import { useRecentlyViewed } from '../context/RecentlyViewedContext';
 import { getDiscount } from '../data/products';
 import { useCoupons } from '../context/CouponContext';
+import Icon from '../components/Icon';
 
 const slides = [
   {
@@ -13,7 +14,7 @@ const slides = [
     cta: 'Shop Electronics',
     to: '/products?cat=Electronics',
     bg: 'from-blue-600 via-indigo-600 to-purple-700',
-    emoji: '🎧',
+    image: '/images/hero-electronics.png',
   },
   {
     title: 'Fashion Fiesta',
@@ -21,15 +22,15 @@ const slides = [
     cta: 'Explore Fashion',
     to: '/products?cat=Clothing',
     bg: 'from-pink-500 via-rose-500 to-orange-500',
-    emoji: '👕',
+    image: '/images/hero-fashion.png',
   },
   {
     title: 'Home Essentials',
     subtitle: 'Cozy up your space — flat 40% OFF',
     cta: 'Shop Home',
-    to: '/products?cat=Home',
+    to: `/products?cat=${encodeURIComponent('Home & Kitchen')}`,
     bg: 'from-emerald-500 via-teal-500 to-cyan-600',
-    emoji: '🏠',
+    image: '/images/hero-home.png',
   },
 ];
 
@@ -137,6 +138,20 @@ const HeroCarousel = () => {
     }
   }, []);
 
+  useEffect(() => {
+    if (!bgRef.current) return;
+    const img = bgRef.current.querySelector('img');
+    if (!img) return;
+    const tween = gsap.to(img, {
+      y: -12,
+      duration: 2.2,
+      ease: 'sine.inOut',
+      yoyo: true,
+      repeat: -1,
+    });
+    return () => tween.kill();
+  }, [displayed]);
+
   const slide = slides[displayed];
 
   return (
@@ -167,13 +182,14 @@ const HeroCarousel = () => {
           </Link>
         </div>
 
-        <div
-          data-anim
-          className="absolute right-4 md:right-16 top-1/2 -translate-y-1/2 text-[120px] md:text-[200px] opacity-20 select-none pointer-events-none"
-        >
-          {slide.emoji}
+        <div data-anim className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 hidden sm:block pointer-events-none">
+          <img
+            src={slide.image}
+            alt={slide.title}
+            className="h-40 md:h-64 w-auto object-contain drop-shadow-2xl"
+            loading="eager"
+          />
         </div>
-
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
           {slides.map((_, i) => (
             <button
@@ -194,11 +210,11 @@ const HeroCarousel = () => {
 };
 
 const categoryIcons = {
-  Electronics: '🎧',
-  Accessories: '👜',
-  Clothing: '👕',
-  'Home & Kitchen': '🏠',
-  Uncategorized: '📦',
+  Electronics: 'headphones',
+  Accessories: 'backpack',
+  Clothing: 'checkroom',
+  'Home & Kitchen': 'chair',
+  Uncategorized: 'inventory_2',
 };
 
 const CategoryTiles = () => {
@@ -252,7 +268,11 @@ const CategoryTiles = () => {
             to={`/products?cat=${encodeURIComponent(cat)}`}
             className="bg-white dark:bg-gray-800 rounded-2xl p-4 text-center hover:shadow-lg hover:-translate-y-1 transition-all border border-gray-100 dark:border-gray-700"
           >
-            <div className="text-4xl mb-2">{categoryIcons[cat] || '📦'}</div>
+            <Icon
+              name={categoryIcons[cat] || 'inventory_2'}
+              size={36}
+              className="mx-auto mb-2 text-blue-600 dark:text-blue-400"
+            />
             <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
               {cat}
             </p>
@@ -335,7 +355,7 @@ const DealsRow = () => {
     <section className="w-full max-w-7xl mx-auto px-4 mt-12">
       <div className="flex items-end justify-between mb-4">
         <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-          🔥 Deals of the Day
+          <Icon name="local_fire_department" size={24} className="inline mr-1 text-orange-500" /> Deals of the Day
         </h2>
         <Link
           to="/products"
@@ -387,7 +407,7 @@ const FeaturedGrid = () => {
     <section className="w-full max-w-7xl mx-auto px-4 mt-12">
       <div className="flex items-end justify-between mb-4">
         <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-          ⭐ Featured Products
+          <Icon name="star" size={24} filled className="inline mr-1 text-yellow-500" /> Featured Products
         </h2>
         <Link
           to="/products"
@@ -450,9 +470,7 @@ const ScrollRow = ({ children, innerRef }) => {
           aria-label="Scroll left"
           className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10 w-10 h-10 rounded-full bg-white dark:bg-gray-800 shadow-lg border border-gray-100 dark:border-gray-700 items-center justify-center text-gray-700 dark:text-gray-200 flex hover:bg-gray-50 dark:hover:bg-gray-700 transition cursor-pointer"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
+          <Icon name="chevron_left" size={20} />
         </button>
       )}
 
@@ -471,9 +489,7 @@ const ScrollRow = ({ children, innerRef }) => {
           aria-label="Scroll right"
           className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-10 w-10 h-10 rounded-full bg-white dark:bg-gray-800 shadow-lg border border-gray-100 dark:border-gray-700 items-center justify-center text-gray-700 dark:text-gray-200 flex hover:bg-gray-50 dark:hover:bg-gray-700 transition cursor-pointer"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
+          <Icon name="chevron_right" size={20} />
         </button>
       )}
     </div>
@@ -515,7 +531,7 @@ const RecentlyViewed = () => {
     <section className="w-full max-w-7xl mx-auto px-4 mt-12">
       <div className="flex items-end justify-between mb-4">
         <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-          🕐 Recently Viewed
+          <Icon name="history" size={24} className="inline mr-1 text-gray-500 dark:text-gray-400" /> Recently Viewed
         </h2>
         <Link
           to="/products"
@@ -546,7 +562,7 @@ const ActiveOffers = () => {
     <section className="w-full max-w-7xl mx-auto px-4 mt-12">
       <div className="flex items-end justify-between mb-4">
         <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-          🎁 Active Offers
+          <Icon name="redeem" size={24} className="inline mr-1 text-purple-500" /> Active Offers
         </h2>
       </div>
 
@@ -562,7 +578,11 @@ const ActiveOffers = () => {
             <div className="relative">
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-2xl">
-                  {c.type === 'shipping' ? '🚚' : c.type === 'flat' ? '💰' : '🎉'}
+                  <Icon
+                    name={c.type === 'shipping' ? 'local_shipping' : c.type === 'flat' ? 'sell' : 'celebration'}
+                    size={24}
+                    filled
+                  />
                 </span>
                 <span className="text-xs uppercase tracking-wider font-bold bg-white/20 px-2 py-0.5 rounded">
                   {c.type === 'shipping'
@@ -582,7 +602,6 @@ const ActiveOffers = () => {
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(c.code);
-                    // You could show a toast here if you want
                   }}
                   className="bg-white text-blue-600 text-xs font-bold px-3 py-1.5 rounded-md hover:bg-gray-100 transition"
                   title="Copy code"

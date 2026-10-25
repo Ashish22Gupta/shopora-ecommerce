@@ -9,9 +9,23 @@ import { useToast } from '../context/ToastContext';
 import AddProductModal from '../components/AddProductModal';
 import ProductCard from '../components/ProductCard';
 import EditProductModal from '../components/EditProductModal';
-import { Link } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Icon from '../components/Icon';
+
+const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+
+const CustomTooltip = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-100 dark:border-gray-700">
+        <p className="text-sm font-bold text-gray-800 dark:text-gray-100">{label}</p>
+        <p className="text-sm text-blue-600 dark:text-blue-400">${payload[0].value}</p>
+      </div>
+    );
+  }
+  return null;
+};
 
 const AdminDashboard = () => {
   const { products, addProduct, updateProduct, deleteProduct } = useProducts();
@@ -22,7 +36,7 @@ const AdminDashboard = () => {
   const statsRef = useRef(null);
   const chartsRef = useRef(null);
   const navigate = useNavigate();
-  const { user, logout, isAdmin } = useAuth();
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -74,20 +88,6 @@ const AdminDashboard = () => {
   }, {});
   const categoryData = Object.entries(categoryMap).map(([name, value]) => ({ name, value }));
 
-  const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
-
-  const CustomTooltip = ({ active, payload, label }) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-100 dark:border-gray-700">
-          <p className="text-sm font-bold text-gray-800 dark:text-gray-100">{label}</p>
-          <p className="text-sm text-blue-600 dark:text-blue-400">${payload[0].value}</p>
-        </div>
-      );
-    }
-    return null;
-  };
-
   const handleAddProduct = (newProduct) => {
     addProduct(newProduct);
     addToast('Product added successfully!', 'success');
@@ -100,8 +100,9 @@ const AdminDashboard = () => {
 
   return (
     <div className="w-full">
-      <div className="bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 text-center py-2 text-sm">
-        🔒 Store Owner View — not visible to customers
+      <div className="bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 text-center py-2 text-sm flex items-center justify-center gap-1.5">
+        <Icon name="lock" size={16} />
+        Store Owner View — not visible to customers
       </div>
 
       <div className="w-full max-w-7xl mx-auto px-4 py-8">
@@ -119,52 +120,39 @@ const AdminDashboard = () => {
               onClick={() => navigate('/')}
               className="bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 px-5 py-2.5 rounded-xl font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition flex items-center gap-2"
             >
-              ← Back to Store
+              <Icon name="arrow_back" size={18} />
+              Back to Store
             </button>
             <Link
               to="/admin/coupons"
               className="bg-purple-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-purple-700 transition shadow-md flex items-center gap-2"
             >
-              🎟 Manage Coupons
+              <Icon name="confirmation_number" size={18} />
+              Manage Coupons
             </Link>
-             <button
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      'Reset all products to the default list? This will discard all your changes (added/edited/deleted products) and cannot be undone.'
-                    )
-                  ) {
-                    localStorage.removeItem('products');
-                    localStorage.removeItem('productsVersion');
-                    addToast('Products reset to defaults. Reloading...', 'info');
-                    setTimeout(() => window.location.reload(), 600);
-                  }
-                }}
-                className="bg-amber-500 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-amber-600 transition shadow-md flex items-center gap-2"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                  />
-                </svg>
-                Reset Products
-              </button>
+            <button
+              onClick={() => {
+                if (
+                  window.confirm(
+                    'Reset all products to the default list? This will discard all your changes (added/edited/deleted products) and cannot be undone.'
+                  )
+                ) {
+                  localStorage.removeItem('products');
+                  localStorage.removeItem('productsVersion');
+                  addToast('Products reset to defaults. Reloading...', 'info');
+                  setTimeout(() => window.location.reload(), 600);
+                }
+              }}
+              className="bg-amber-500 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-amber-600 transition shadow-md flex items-center gap-2"
+            >
+              <Icon name="restart_alt" size={18} />
+              Reset Products
+            </button>
             <button
               onClick={() => setIsModalOpen(true)}
               className="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-blue-700 transition shadow-md flex items-center gap-2"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
-              </svg>
+              <Icon name="add" size={18} />
               Add Product
             </button>
             <button
@@ -176,9 +164,7 @@ const AdminDashboard = () => {
               }}
               className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 px-5 py-2.5 rounded-xl font-semibold hover:bg-red-100 dark:hover:bg-red-900/40 transition flex items-center gap-2"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-              </svg>
+              <Icon name="logout" size={18} />
               Logout
             </button>
           </div>
@@ -260,6 +246,7 @@ const AdminDashboard = () => {
       />
 
       <EditProductModal
+        key={editingProduct?.id || 'none'}
         isOpen={!!editingProduct}
         onClose={() => setEditingProduct(null)}
         product={editingProduct}

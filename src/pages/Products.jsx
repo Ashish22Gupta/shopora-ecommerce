@@ -8,7 +8,10 @@ const Products = () => {
 
   return (
     <div className="w-full">
-      <ProductGrid initialSearch={q} initialCategory={cat} />
+      <ProductGrid
+        key={`${q}-${cat}`}
+        initialSearch={q}
+        initialCategory={cat} />
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import Icon from './Icon';
 
 const ImageGallery = ({ images = [], alt = 'Product' }) => {
   const [active, setActive] = useState(0);
@@ -76,7 +77,7 @@ const ImageGallery = ({ images = [], alt = 'Product' }) => {
             onClick={() => setIsZoomed(false)}
             aria-label="Close"
           >
-            &times;
+            <Icon name="close" size={40} />
           </button>
         </div>
       )}

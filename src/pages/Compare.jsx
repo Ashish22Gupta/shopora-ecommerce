@@ -4,6 +4,7 @@ import { useProducts } from '../context/ProductContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { getDiscount } from '../data/products';
+import Icon from '../components/Icon';
 
 const Compare = () => {
   const { compareIds, removeCompare, clearCompare, MAX_COMPARE } = useCompare();
@@ -18,7 +19,7 @@ const Compare = () => {
   if (items.length === 0) {
     return (
       <div className="w-full max-w-2xl mx-auto px-4 py-20 text-center">
-        <div className="text-7xl mb-6">⚖️</div>
+        <Icon name="compare_arrows" size={72} className="mx-auto mb-6 text-gray-300 dark:text-gray-600" />
         <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">
           Nothing to compare
         </h1>
@@ -173,10 +174,10 @@ const Compare = () => {
                       removeCompare(p.id);
                       addToast('Removed from compare', 'info');
                     }}
-                    className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white dark:bg-gray-800 text-gray-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 flex items-center justify-center text-lg leading-none shadow-sm transition"
+                    className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white dark:bg-gray-800 text-gray-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 flex items-center justify-center shadow-sm transition"
                     aria-label="Remove"
                   >
-                    ×
+                    <Icon name="close" size={16} />
                   </button>
                   <Link to={`/products/${p.id}`} className="block group">
                     <div className="w-24 h-24 rounded-lg overflow-hidden mb-3 bg-white dark:bg-gray-800">
@@ -202,20 +203,7 @@ const Compare = () => {
                     to="/products"
                     className="flex flex-col items-center justify-center w-24 h-24 mx-auto mb-3 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 text-gray-400 hover:border-blue-400 hover:text-blue-500 transition"
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-8 w-8"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 4v16m8-8H4"
-                      />
-                    </svg>
+                    <Icon name="add" size={32} />
                   </Link>
                   <p className="text-xs text-gray-400 text-center">
                     Add product
@@ -263,9 +251,10 @@ const Compare = () => {
                         addToast('Added to cart', 'success');
                       }}
                       disabled={p.stock === 0}
-                      className="w-full bg-blue-600 text-white font-bold py-2 rounded-xl hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed text-sm shadow-sm"
+                      className="w-full inline-flex items-center justify-center gap-1.5 bg-blue-600 text-white font-bold py-2 rounded-xl hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed text-sm shadow-sm"
                     >
-                      {p.stock === 0 ? 'Out of Stock' : '🛒 Add to Cart'}
+                      <Icon name="shopping_cart" size={16} />
+                      {p.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
                     </button>
                     <Link
                       to={`/products/${p.id}`}

@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { getDiscount } from '../data/products';
 import { useCoupons } from '../context/CouponContext';
+import Icon from '../components/Icon';
 
 const Cart = () => {
   const {
@@ -42,7 +43,11 @@ const Cart = () => {
   if (cartItems.length === 0) {
     return (
       <div className="w-full max-w-3xl mx-auto px-4 py-20 text-center">
-        <div className="text-7xl mb-6">🛒</div>
+        <Icon
+          name="shopping_cart"
+          size={72}
+          className="mx-auto mb-6 text-gray-300 dark:text-gray-600"
+        />
         <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">
           Your cart is empty
         </h1>
@@ -59,7 +64,8 @@ const Cart = () => {
     );
   }
 
-  const remainingForFreeShip = FREE_SHIPPING_THRESHOLD - pricing.subtotal;
+  const subtotalAfterDiscount = pricing.subtotal - pricing.discount;
+  const remainingForFreeShip = FREE_SHIPPING_THRESHOLD - subtotalAfterDiscount;
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-8">
@@ -71,14 +77,17 @@ const Cart = () => {
         <div className="lg:col-span-2 space-y-4">
           {remainingForFreeShip > 0 && (
             <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/40 rounded-xl p-4">
-              <p className="text-sm text-blue-800 dark:text-blue-300 font-medium mb-2">
-                🚚 Add <strong>${remainingForFreeShip.toFixed(2)}</strong> more for FREE shipping
+              <p className="text-sm text-blue-800 dark:text-blue-300 font-medium mb-2 flex items-center gap-1.5">
+                <Icon name="local_shipping" size={18} />
+                <span>
+                  Add <strong>${remainingForFreeShip.toFixed(2)}</strong> more for FREE shipping
+                </span>
               </p>
               <div className="w-full h-2 bg-blue-100 dark:bg-blue-900/40 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-blue-500 transition-all duration-500"
                   style={{
-                    width: `${Math.min(100, (pricing.subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%`,
+                    width: `${Math.min(100, (subtotalAfterDiscount / FREE_SHIPPING_THRESHOLD) * 100)}%`,
                   }}
                 />
               </div>
@@ -127,8 +136,9 @@ const Cart = () => {
                       <button
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                         className="w-7 h-7 rounded hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center justify-center text-gray-800 dark:text-gray-100"
+                        aria-label="Decrease quantity"
                       >
-                        −
+                        <Icon name="remove" size={16} />
                       </button>
                       <span className="w-8 text-center font-semibold text-gray-800 dark:text-gray-100">
                         {item.quantity}
@@ -137,8 +147,9 @@ const Cart = () => {
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                         disabled={item.quantity >= (item.stock || 999)}
                         className="w-7 h-7 rounded hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center justify-center text-gray-800 dark:text-gray-100 disabled:opacity-40"
+                        aria-label="Increase quantity"
                       >
-                        +
+                        <Icon name="add" size={16} />
                       </button>
                     </div>
 
@@ -173,8 +184,9 @@ const Cart = () => {
             {coupon ? (
               <div className="flex items-center justify-between bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-900/40 rounded-lg px-3 py-2 mb-4">
                 <div>
-                  <p className="text-sm font-bold text-green-700 dark:text-green-400">
-                    ✓ {coupon.code}
+                  <p className="text-sm font-bold text-green-700 dark:text-green-400 flex items-center gap-1">
+                    <Icon name="check_circle" size={16} />
+                    {coupon.code}
                   </p>
                   <p className="text-xs text-green-600 dark:text-green-500">
                     {coupon.label}
@@ -185,9 +197,10 @@ const Cart = () => {
                     removeCoupon();
                     addToast('Coupon removed', 'info');
                   }}
-                  className="text-green-700 dark:text-green-400 hover:text-green-900 text-xl"
+                  className="text-green-700 dark:text-green-400 hover:text-green-900"
+                  aria-label="Remove coupon"
                 >
-                  ×
+                  <Icon name="close" size={18} />
                 </button>
               </div>
             ) : (
@@ -275,9 +288,10 @@ const Cart = () => {
 
             <button
               onClick={handleCheckout}
-              className="w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition shadow-lg"
+              className="w-full inline-flex items-center justify-center gap-1.5 bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition shadow-lg"
             >
-              Proceed to Checkout →
+              Proceed to Checkout
+              <Icon name="arrow_forward" size={18} />
             </button>
 
             <Link

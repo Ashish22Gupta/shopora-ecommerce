@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useOrders } from '../context/OrderContext';
 import { useToast } from '../context/ToastContext';
 import OrderTimeline from '../components/OrderTimeline';
+import Icon from '../components/Icon';
 
 const OrderDetails = () => {
   const { id } = useParams();
@@ -15,8 +16,12 @@ const OrderDetails = () => {
         <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
           Order not found
         </h1>
-        <Link to="/orders" className="text-blue-600 hover:underline">
-          View all orders →
+        <Link
+          to="/orders"
+          className="inline-flex items-center gap-1 text-blue-600 hover:underline"
+        >
+          View all orders
+          <Icon name="arrow_forward" size={16} />
         </Link>
       </div>
     );
@@ -28,9 +33,10 @@ const OrderDetails = () => {
     <div className="w-full max-w-5xl mx-auto px-4 py-8">
       <Link
         to="/orders"
-        className="inline-flex items-center text-gray-500 hover:text-blue-600 mb-6 transition text-sm"
+        className="inline-flex items-center gap-1 text-gray-500 hover:text-blue-600 mb-6 transition text-sm"
       >
-        ← Back to orders
+        <Icon name="arrow_back" size={16} />
+        Back to orders
       </Link>
 
       <div className="flex flex-wrap justify-between items-start gap-4 mb-8">
@@ -108,8 +114,14 @@ const OrderDetails = () => {
                 {order.address.city}, {order.address.state} {order.address.zip}
               </p>
               <p>{order.address.country}</p>
-              <p className="mt-3">📧 {order.address.email}</p>
-              <p>📞 {order.address.phone}</p>
+              <p className="mt-3 flex items-center gap-1.5">
+                <Icon name="mail" size={14} />
+                {order.address.email}
+              </p>
+              <p className="flex items-center gap-1.5">
+                <Icon name="call" size={14} />
+                {order.address.phone}
+              </p>
             </div>
           </div>
         </div>
@@ -153,10 +165,18 @@ const OrderDetails = () => {
             <h2 className="text-sm font-bold text-gray-800 dark:text-gray-100 uppercase tracking-wide mb-3">
               Payment
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-300">
-              {order.payment.method === 'cod'
-                ? '💵 Cash on Delivery'
-                : `💳 Card ending ${order.payment.last4}`}
+            <p className="text-sm text-gray-600 dark:text-gray-300 flex items-center gap-1.5">
+              {order.payment.method === 'cod' ? (
+                <>
+                  <Icon name="payments" size={16} />
+                  Cash on Delivery
+                </>
+              ) : (
+                <>
+                  <Icon name="credit_card" size={16} />
+                  Card ending {order.payment.last4}
+                </>
+              )}
             </p>
           </div>
 
@@ -169,6 +189,14 @@ const OrderDetails = () => {
                 <span>Subtotal</span>
                 <span>${order.subtotal.toFixed(2)}</span>
               </div>
+              {order.discount > 0 && (
+                <div className="flex justify-between text-green-600 dark:text-green-400">
+                  <span>
+                    Discount {order.coupon && `(${order.coupon})`}
+                  </span>
+                  <span>−${order.discount.toFixed(2)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-gray-600 dark:text-gray-400">
                 <span>Shipping</span>
                 <span>

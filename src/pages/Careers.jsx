@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { useToast } from '../context/ToastContext';
+import Icon from '../components/Icon';
 
 const Careers = () => {
   const { addToast } = useToast();
@@ -58,42 +59,42 @@ const Careers = () => {
 
   const perks = [
     {
-      icon: '🌴',
+      icon: 'beach_access',
       title: 'Unlimited PTO',
       desc: 'Take time off when you need it. We trust you to manage your own schedule.',
     },
     {
-      icon: '🏠',
+      icon: 'home_work',
       title: 'Remote-First',
       desc: 'Work from anywhere. We have hubs in SF, NYC, and London, but you pick.',
     },
     {
-      icon: '💊',
+      icon: 'health_and_safety',
       title: 'Full Health Coverage',
       desc: '100% paid medical, dental, and vision for you and your family.',
     },
     {
-      icon: '📚',
+      icon: 'menu_book',
       title: '$2K Learning Budget',
       desc: 'Yearly budget for courses, books, conferences — anything that helps you grow.',
     },
     {
-      icon: '💻',
+      icon: 'laptop_mac',
       title: 'Top-Tier Equipment',
       desc: 'MacBook Pro, monitor, and $500 home office stipend to set up your space.',
     },
     {
-      icon: '📈',
+      icon: 'trending_up',
       title: 'Equity for Everyone',
       desc: 'Every full-time employee gets stock options. We win together.',
     },
     {
-      icon: '🍼',
+      icon: 'child_care',
       title: '16-Week Parental Leave',
       desc: 'Fully paid leave for all new parents — birthing, adoptive, or foster.',
     },
     {
-      icon: '🎉',
+      icon: 'celebration',
       title: 'Team Retreats',
       desc: 'Twice-a-year company-wide retreats. All expenses paid.',
     },
@@ -109,7 +110,7 @@ const Careers = () => {
       salary: '$140K – $180K',
       posted: '2 days ago',
       description:
-        'We\'re looking for a senior React engineer to lead the rebuild of our storefront. You\'ll work on performance, accessibility, and delighting millions of customers.',
+        "We're looking for a senior React engineer to lead the rebuild of our storefront. You'll work on performance, accessibility, and delighting millions of customers.",
       requirements: [
         '5+ years of React experience',
         'Deep knowledge of state management and performance optimization',
@@ -126,7 +127,7 @@ const Careers = () => {
       salary: '$110K – $150K',
       posted: '5 days ago',
       description:
-        'You\'ll own the end-to-end design of key shopping flows — from browse to checkout — and help define how Shopora feels in the next 5 years.',
+        "You'll own the end-to-end design of key shopping flows — from browse to checkout — and help define how Shopora feels in the next 5 years.",
       requirements: [
         '3+ years of product design experience',
         'Strong portfolio showing e-commerce or consumer apps',
@@ -143,7 +144,7 @@ const Careers = () => {
       salary: '$70K – $95K',
       posted: '1 week ago',
       description:
-        'Be the voice of our customers. You\'ll manage escalations, gather insights, and champion customer needs across the company.',
+        "Be the voice of our customers. You'll manage escalations, gather insights, and champion customer needs across the company.",
       requirements: [
         '2+ years in customer support or success',
         'Excellent written and verbal communication',
@@ -160,7 +161,7 @@ const Careers = () => {
       salary: '$90K – $120K',
       posted: '1 week ago',
       description:
-        'Help us understand our customers deeply. You\'ll build dashboards, run experiments, and surface the insights that shape product decisions.',
+        "Help us understand our customers deeply. You'll build dashboards, run experiments, and surface the insights that shape product decisions.",
       requirements: [
         '3+ years in analytics (SQL, Python, dbt)',
         'Experience with BI tools like Metabase or Looker',
@@ -177,7 +178,7 @@ const Careers = () => {
       salary: '$60K – $80K',
       posted: '2 weeks ago',
       description:
-        'Own our content strategy across blog, email, and social. You\'ll tell the stories that make Shopora stand out.',
+        "Own our content strategy across blog, email, and social. You'll tell the stories that make Shopora stand out.",
       requirements: [
         '3+ years of content marketing experience',
         'Excellent editorial judgment',
@@ -194,7 +195,7 @@ const Careers = () => {
       salary: '$65K – $85K',
       posted: '2 weeks ago',
       description:
-        'Lead our West Coast fulfillment center. You\'ll manage a team, optimize workflows, and ensure every order ships on time.',
+        "Lead our West Coast fulfillment center. You'll manage a team, optimize workflows, and ensure every order ships on time.",
       requirements: [
         '3+ years in warehouse or fulfillment operations',
         'Experience managing teams of 10+',
@@ -214,25 +215,25 @@ const Careers = () => {
       num: '1',
       title: 'Application',
       desc: 'Submit your resume and a short note. We read every application.',
-      icon: '📝',
+      icon: 'edit_note',
     },
     {
       num: '2',
       title: 'Intro Call',
       desc: '30-min chat with a recruiter to get to know each other.',
-      icon: '☎️',
+      icon: 'call',
     },
     {
       num: '3',
       title: 'Team Interview',
-      desc: 'Meet the team you\'ll work with. Practical, friendly, real.',
-      icon: '👥',
+      desc: "Meet the team you'll work with. Practical, friendly, real.",
+      icon: 'groups',
     },
     {
       num: '4',
       title: 'Offer',
-      desc: 'If it\'s a fit, we move fast. Most offers go out within a week.',
-      icon: '🎉',
+      desc: "If it's a fit, we move fast. Most offers go out within a week.",
+      icon: 'verified',
     },
   ];
 
@@ -302,7 +303,12 @@ const Careers = () => {
               key={i}
               className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-lg hover:-translate-y-1 transition-all"
             >
-              <div className="text-3xl mb-3">{p.icon}</div>
+              <Icon
+                name={p.icon}
+                size={32}
+                filled
+                className="mb-3 text-blue-600 dark:text-blue-400"
+              />
               <h3 className="font-bold text-gray-800 dark:text-gray-100 mb-1">
                 {p.title}
               </h3>
@@ -366,37 +372,24 @@ const Careers = () => {
                     </h3>
                     <div className="flex flex-wrap gap-3 text-xs text-gray-500 dark:text-gray-400">
                       <span className="flex items-center gap-1">
-                        📍 {job.location}
+                        <Icon name="location_on" size={14} /> {job.location}
                       </span>
                       <span className="flex items-center gap-1">
-                        ⏰ {job.type}
+                        <Icon name="schedule" size={14} /> {job.type}
                       </span>
                       <span className="flex items-center gap-1 font-semibold text-green-600 dark:text-green-400">
-                        💰 {job.salary}
+                        <Icon name="payments" size={14} /> {job.salary}
                       </span>
                     </div>
                   </div>
                   <span
                     className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
                       isExpanded
-                        ? 'bg-blue-600 text-white rotate-180'
+                        ? 'bg-blue-600 text-white'
                         : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
                     }`}
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-4 w-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
+                    <Icon name={isExpanded ? 'expand_less' : 'expand_more'} size={18} />
                   </span>
                 </button>
 
@@ -428,9 +421,10 @@ const Careers = () => {
                     <div className="flex flex-col sm:flex-row gap-3">
                       <button
                         onClick={() => setApplyJob(job)}
-                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-md hover:shadow-lg text-sm"
+                        className="inline-flex items-center justify-center gap-1 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-md hover:shadow-lg text-sm"
                       >
-                        Apply Now →
+                        Apply Now
+                        <Icon name="arrow_forward" size={16} />
                       </button>
                       <Link
                         to="/about"
@@ -447,7 +441,11 @@ const Careers = () => {
 
           {filteredJobs.length === 0 && (
             <div className="text-center py-16 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700">
-              <div className="text-5xl mb-4">🤷</div>
+              <Icon
+                name="search_off"
+                size={56}
+                className="mx-auto mb-4 text-gray-300 dark:text-gray-600"
+              />
               <h3 className="text-xl font-bold text-gray-500 dark:text-gray-400 mb-2">
                 No open roles in this department
               </h3>
@@ -456,9 +454,10 @@ const Careers = () => {
               </p>
               <Link
                 to="/contact"
-                className="inline-block text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+                className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 font-semibold hover:underline"
               >
-                Send us a message →
+                Send us a message
+                <Icon name="arrow_forward" size={16} />
               </Link>
             </div>
           )}
@@ -484,7 +483,12 @@ const Careers = () => {
               key={i}
               className="relative bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700 text-center"
             >
-              <div className="text-4xl mb-3">{step.icon}</div>
+              <Icon
+                name={step.icon}
+                size={36}
+                filled
+                className="mx-auto mb-3 text-blue-600 dark:text-blue-400"
+              />
               <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold mb-3">
                 {step.num}
               </div>
@@ -515,20 +519,7 @@ const Careers = () => {
               className="inline-flex items-center gap-2 bg-white text-slate-900 font-bold px-6 py-3 rounded-xl hover:bg-gray-100 transition shadow-md"
             >
               Get in Touch
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M14 5l7 7m0 0l-7 7m7-7H3"
-                />
-              </svg>
+              <Icon name="arrow_forward" size={20} />
             </Link>
           </div>
         </div>
@@ -556,10 +547,10 @@ const Careers = () => {
               </div>
               <button
                 onClick={() => setApplyJob(null)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-2xl leading-none shrink-0"
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 shrink-0"
                 aria-label="Close"
               >
-                &times;
+                <Icon name="close" size={24} />
               </button>
             </div>
 
@@ -629,26 +620,7 @@ const Careers = () => {
               >
                 {isSubmitting ? (
                   <>
-                    <svg
-                      className="animate-spin h-5 w-5"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                      />
-                    </svg>
+                    <Icon name="progress_activity" size={20} className="animate-spin" />
                     Submitting...
                   </>
                 ) : (

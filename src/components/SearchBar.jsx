@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProducts } from '../context/ProductContext';
 import gsap from 'gsap';
+import Icon from './Icon';
 
 const CATEGORIES = ['All', 'Electronics', 'Accessories', 'Clothing', 'Home & Kitchen'];
 
@@ -143,22 +144,7 @@ const SearchBar = () => {
           </div>
 
           <div className="relative grow flex items-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className={`h-5 w-5 ml-3 transition-colors hidden sm:block ${
-                isFocused ? 'text-blue-500' : 'text-gray-400'
-              }`}
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
+            <Icon name="search" size={20} className={isFocused ? 'text-blue-500' : 'text-gray-400'} />
             <input
               ref={inputRef}
               type="text"
@@ -179,20 +165,7 @@ const SearchBar = () => {
             className="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-3 sm:px-4 md:px-6 flex items-center justify-center transition"
             aria-label="Search"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
+           <Icon name="search" size={20} />
           </button>
         </div>
       </form>
@@ -221,7 +194,7 @@ const SearchBar = () => {
                 />
               ) : (
                 <div className="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
-                  🏷
+                  <Icon name="sell" size={20} />
                 </div>
               )}
               <div className="grow min-w-0">
@@ -231,20 +204,7 @@ const SearchBar = () => {
                 <p className="text-xs text-gray-500 dark:text-gray-400">{s.meta}</p>
               </div>
               {s.type === 'product' && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-4 w-4 text-gray-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
+                <Icon name="chevron_right" size={16} className="text-gray-300" />
               )}
             </button>
           ))}

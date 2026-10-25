@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useOrders } from '../context/OrderContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
+import Icon from '../components/Icon';
 
 const Profile = () => {
   const { user, logout } = useAuth();
@@ -34,8 +35,15 @@ const Profile = () => {
   };
 
   const stats = [
-    { label: 'Orders', value: orders.length, icon: '📦', to: '/orders' },
-    { label: 'Wishlist', value: wishlistIds.length, icon: '❤️', to: '/wishlist' },
+    { label: 'Orders', value: orders.length, icon: 'inventory_2', to: '/orders' },
+    { label: 'Wishlist', value: wishlistIds.length, icon: 'favorite', to: '/wishlist' },
+  ];
+
+  const quickActions = [
+    { label: 'My Orders', icon: 'inventory_2', to: '/orders' },
+    { label: 'Wishlist', icon: 'favorite', to: '/wishlist' },
+    { label: 'Cart', icon: 'shopping_cart', to: '/cart' },
+    { label: 'Compare', icon: 'compare_arrows', to: '/compare' },
   ];
 
   return (
@@ -49,12 +57,16 @@ const Profile = () => {
             <h1 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100">
               {user.name}
             </h1>
-            <p className="text-gray-500 dark:text-gray-400">📧 {user.email}</p>
+            <p className="text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
+              <Icon name="mail" size={16} />
+              {user.email}
+            </p>
           </div>
           <button
             onClick={handleLogout}
-            className="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-semibold px-5 py-2.5 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/40 transition"
+            className="inline-flex items-center gap-1.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-semibold px-5 py-2.5 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/40 transition"
           >
+            <Icon name="logout" size={18} />
             Logout
           </button>
         </div>
@@ -67,7 +79,12 @@ const Profile = () => {
             to={s.to}
             className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 hover:shadow-md transition"
           >
-            <div className="text-4xl mb-2">{s.icon}</div>
+            <Icon
+              name={s.icon}
+              size={36}
+              filled
+              className="mb-2 text-blue-600 dark:text-blue-400"
+            />
             <p className="text-gray-500 dark:text-gray-400 text-sm">{s.label}</p>
             <p className="text-3xl font-bold text-gray-800 dark:text-gray-100 mt-1">
               {s.value}
@@ -81,18 +98,18 @@ const Profile = () => {
           Quick Actions
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {[
-            { label: 'My Orders', icon: '📦', to: '/orders' },
-            { label: 'Wishlist', icon: '❤️', to: '/wishlist' },
-            { label: 'Cart', icon: '🛒', to: '/cart' },
-            { label: 'Compare', icon: '⚖️', to: '/compare' },
-          ].map((a) => (
+          {quickActions.map((a) => (
             <Link
               key={a.label}
               to={a.to}
               className="text-center py-4 rounded-xl bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition"
             >
-              <div className="text-2xl mb-1">{a.icon}</div>
+              <Icon
+                name={a.icon}
+                size={28}
+                filled
+                className="mb-1 mx-auto text-blue-600 dark:text-blue-400"
+              />
               <p className="text-xs font-medium text-gray-700 dark:text-gray-200">
                 {a.label}
               </p>

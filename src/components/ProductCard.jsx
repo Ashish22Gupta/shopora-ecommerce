@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { getDiscount } from '../data/products';
 import { useWishlist } from '../context/WishlistContext';
 import { useCompare } from '../context/CompareContext';
+import Icon from './Icon';
 
 const ProductCard = ({ product, onDelete, onEdit }) => {
   const discount = getDiscount(product);
@@ -45,25 +46,12 @@ const ProductCard = ({ product, onDelete, onEdit }) => {
               }}
               className={`w-9 h-9 rounded-full flex items-center justify-center shadow-md transition backdrop-blur-sm ${
                 saved
-                  ? 'bg-red-500 text-white scale-105'
+                  ? 'bg-red-500 text-white'
                   : 'bg-white/95 dark:bg-gray-800/95 text-gray-500 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-red-900/30'
               }`}
               aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill={saved ? 'currentColor' : 'none'}
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                />
-              </svg>
+              <Icon name="favorite" size={18} filled={saved} />
             </button>
 
             <button
@@ -90,7 +78,7 @@ const ProductCard = ({ product, onDelete, onEdit }) => {
               }`}
               aria-label={inCompare ? 'Remove from compare' : 'Add to compare'}
             >
-              ⚖
+              <Icon name="compare_arrows" size={18} />
             </button>
           </div>
 
@@ -115,12 +103,10 @@ const ProductCard = ({ product, onDelete, onEdit }) => {
                   onDelete(product.id);
                 }
               }}
-              className="absolute bottom-3 right-3 bg-red-500 text-white p-2 rounded-full shadow-md hover:bg-red-600 transition z-10"
+              className="w-9 h-9 absolute bottom-3 right-3 flex items-center justify-center bg-red-500 text-white rounded-full shadow-md hover:bg-red-600 transition z-10"
               aria-label="Delete product"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" />
-              </svg>
+              <Icon name="delete" size={18} />
             </button>
           )}
 
@@ -131,12 +117,10 @@ const ProductCard = ({ product, onDelete, onEdit }) => {
                 e.stopPropagation();
                 onEdit(product);
               }}
-              className="absolute bottom-14 right-3 bg-blue-500 text-white p-2 rounded-full shadow-md hover:bg-blue-600 transition z-10"
+              className="w-9 h-9 absolute bottom-14 right-3 flex items-center justify-center bg-blue-500 text-white rounded-full shadow-md hover:bg-blue-600 transition z-10"
               aria-label="Edit product"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
+              <Icon name="edit" size={18} />
             </button>
           )}
         </div>

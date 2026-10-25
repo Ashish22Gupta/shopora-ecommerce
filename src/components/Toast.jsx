@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import Icon from './Icon';
 
 const Toast = ({ id, message, type, onRemove }) => {
   const toastRef = useRef(null);
@@ -30,12 +31,12 @@ const Toast = ({ id, message, type, onRemove }) => {
     info: 'bg-blue-500',
   };
 
-  const icons = {
-    success: '✓',
-    error: '✕',
-    warning: '⚠',
-    info: 'ℹ',
-  };
+const icons = {
+  success: 'check_circle',
+  error: 'error',
+  warning: 'warning',
+  info: 'info',
+};
 
   const bg = styles[type] || styles.success;
 
@@ -44,7 +45,7 @@ const Toast = ({ id, message, type, onRemove }) => {
       ref={toastRef}
       className={`${bg} text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 min-w-[250px]`}
     >
-      <span className="text-lg font-bold">{icons[type] || '✓'}</span>
+      <span className="text-lg font-bold"><Icon name={icons[type] || 'check_circle'} size={20} filled className="text-white" /></span>
       <span className="font-medium flex-grow">{message}</span>
       <button
         onClick={() => onRemove(id)}

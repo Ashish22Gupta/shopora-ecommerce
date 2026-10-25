@@ -58,7 +58,7 @@ export const ProductProvider = ({ children }) => {
   const updateProduct = (id, u) =>
     setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, ...u } : p)));
   const deleteProduct = (id) => setProducts((prev) => prev.filter((p) => p.id !== id));
-  const getProduct = (id) => products.find((p) => p.id === Number(id));
+  const getProduct = (id) => products.find((p) => String(p.id) === String(id));
 
   return (
     <ProductContext.Provider

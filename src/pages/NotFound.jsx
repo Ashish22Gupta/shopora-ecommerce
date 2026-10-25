@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import Icon from '../components/Icon';
 
 const NotFound = () => {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ const NotFound = () => {
 
   return (
     <div className="w-full max-w-xl mx-auto px-4 py-24 text-center">
-      <div className="text-8xl mb-4">🤷</div>
+      <Icon name="search_off" size={80} className="mx-auto text-gray-300 dark:text-gray-600 mb-4" />
       <h1 className="text-5xl font-bold text-gray-800 dark:text-gray-100 mb-4">404</h1>
       <p className="text-lg text-gray-500 dark:text-gray-400 mb-8">
         Oops! The page you're looking for doesn't exist.

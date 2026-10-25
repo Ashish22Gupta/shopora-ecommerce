@@ -4,6 +4,7 @@ import FilterPanel from './FilterPanel';
 import { useProducts } from '../context/ProductContext';
 import { getDiscount } from '../data/products';
 import gsap from 'gsap';
+import Icon from './Icon';
 
 const ProductGrid = ({ initialSearch = '', initialCategory = 'All' }) => {
   const { products } = useProducts();
@@ -22,9 +23,6 @@ const ProductGrid = ({ initialSearch = '', initialCategory = 'All' }) => {
     inStockOnly: false,
     onSaleOnly: false,
   });
-
-  useEffect(() => { setSearchTerm(initialSearch); }, [initialSearch]);
-  useEffect(() => { setSelectedCategory(initialCategory); }, [initialCategory]);
 
   const gridRef = useRef(null);
   const pillsContainerRef = useRef(null);
@@ -163,9 +161,7 @@ const ProductGrid = ({ initialSearch = '', initialCategory = 'All' }) => {
               onClick={() => setShowMobileFilters((v) => !v)}
               className="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L14 13.414V19a1 1 0 01-1.447.894l-4-2A1 1 0 018 17v-3.586L3.293 6.707A1 1 0 013 6V4z" />
-              </svg>
+              <Icon name="filter_list" size={18} />
               Filters
             </button>
             <label className="text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">
@@ -192,7 +188,7 @@ const ProductGrid = ({ initialSearch = '', initialCategory = 'All' }) => {
               onClick={() => setSearchTerm('')}
               className="flex items-center gap-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-medium px-3 py-1 rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/50 transition"
             >
-              "{searchTerm}" <span className="font-bold">×</span>
+              "{searchTerm}" <span className="font-bold"><Icon name="close" size={14} /></span>
             </button>
           </div>
         )}
@@ -217,7 +213,7 @@ const ProductGrid = ({ initialSearch = '', initialCategory = 'All' }) => {
             ))
           ) : (
             <div className="col-span-full text-center py-20">
-              <div className="text-6xl mb-4">🔍</div>
+              <div className="text-6xl mb-4"><Icon name="search_off" size={64} className="text-gray-300 dark:text-gray-600 mx-auto mb-4" /></div>
               <h3 className="text-2xl font-bold text-gray-400">No products found</h3>
               <p className="text-gray-400 mt-2">
                 Try adjusting your filters or search.

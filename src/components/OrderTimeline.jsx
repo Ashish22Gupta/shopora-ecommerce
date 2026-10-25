@@ -1,3 +1,5 @@
+import Icon from './Icon';
+
 const STAGES = ['Confirmed', 'Processing', 'Shipped', 'Out for Delivery', 'Delivered'];
 
 const getCurrentStageIndex = (order) => {
@@ -35,7 +37,7 @@ const OrderTimeline = ({ order }) => {
                   : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
               } ${active ? 'ring-4 ring-green-200 dark:ring-green-900/40 animate-pulse' : ''}`}
             >
-              {done ? '✓' : i + 1}
+              {done ? <Icon name="check" size={16} /> : i + 1}
             </div>
 
             <span

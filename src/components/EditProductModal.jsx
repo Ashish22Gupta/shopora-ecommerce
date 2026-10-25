@@ -1,32 +1,20 @@
 import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import Icon from './Icon';
 
 const EditProductModal = ({ isOpen, onClose, product, onSave }) => {
   const modalRef = useRef(null);
   const backdropRef = useRef(null);
 
-  const [formData, setFormData] = useState({
-    name: '',
-    price: '',
-    originalPrice: '',
-    category: 'Electronics',
-    stock: '',
-    image: '',
-    description: '',
-  });
-
-  useEffect(() => {
-    if (!isOpen || !product) return;
-    setFormData({
-      name: product.name || '',
-      price: product.price?.toString() || '',
-      originalPrice: product.originalPrice?.toString() || '',
-      category: product.category || 'Electronics',
-      stock: product.stock?.toString() || '',
-      image: product.image || '',
-      description: product.description || '',
-    });
-  }, [isOpen, product]);
+  const [formData, setFormData] = useState(() => ({
+    name: product?.name || '',
+    price: product?.price?.toString() || '',
+    originalPrice: product?.originalPrice?.toString() || '',
+    category: product?.category || 'Electronics',
+    stock: product?.stock?.toString() || '',
+    image: product?.image || '',
+    description: product?.description || '',
+  }));
 
   useEffect(() => {
     if (!isOpen) return;
@@ -89,7 +77,7 @@ const EditProductModal = ({ isOpen, onClose, product, onSave }) => {
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-2xl font-bold"
           >
-            &times;
+            <Icon name="close" size={24} />
           </button>
         </div>
 

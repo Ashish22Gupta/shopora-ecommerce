@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Icon from '../components/Icon';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
   const heroRef = useRef(null);
@@ -33,59 +37,132 @@ const About = () => {
       fadeUp(storyRef.current, 0.1);
       fadeUp(statsRef.current, 0.2, 0.08);
       fadeUp(valuesRef.current, 0.3);
-      fadeUp(timelineRef.current, 0.4, 0.12);
       fadeUp(teamRef.current, 0.5);
+
+      if (timelineRef.current) {
+        const items = timelineRef.current.querySelectorAll('[data-milestone]');
+        const line = timelineRef.current.querySelector('[data-timeline-line]');
+
+        if (line) {
+          gsap.fromTo(
+            line,
+            { scaleY: 0, transformOrigin: 'top center' },
+            {
+              scaleY: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: timelineRef.current,
+                start: 'top 80%',
+                end: 'bottom 40%',
+                scrub: 0.6,
+              },
+            }
+          );
+        }
+
+        items.forEach((item) => {
+          const isLeft = item.dataset.side === 'left';
+          const card = item.querySelector('[data-milestone-card]');
+          const dot = item.querySelector('[data-milestone-dot]');
+
+          if (card) {
+            gsap.fromTo(
+              card,
+              {
+                opacity: 0,
+                x: isLeft ? -60 : 60,
+                y: 30,
+              },
+              {
+                opacity: 1,
+                x: 0,
+                y: 0,
+                duration: 0.7,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: item,
+                  start: 'top 85%',
+                  toggleActions: 'play none none reverse',
+                },
+              }
+            );
+          }
+
+          if (dot) {
+            gsap.fromTo(
+              dot,
+              { scale: 0, opacity: 0 },
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 0.5,
+                ease: 'back.out(2)',
+                scrollTrigger: {
+                  trigger: item,
+                  start: 'top 85%',
+                  toggleActions: 'play none none reverse',
+                },
+              }
+            );
+          }
+        });
+
+        const heading = timelineRef.current.querySelector('[data-journey-heading]');
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: heading,
+                start: 'top 90%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
+        }
+      }
     });
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
   }, []);
 
   const stats = [
-    { value: '50K+', label: 'Happy Customers', icon: '😊' },
-    { value: '50+', label: 'Countries Served', icon: '🌍' },
-    { value: '10K+', label: 'Products Available', icon: '📦' },
-    { value: '4.9', label: 'Average Rating', icon: '⭐' },
+    { value: '50K+', label: 'Happy Customers', icon: 'sentiment_satisfied' },
+    { value: '50+', label: 'Countries Served', icon: 'public' },
+    { value: '10K+', label: 'Products Available', icon: 'inventory_2' },
+    { value: '4.9', label: 'Average Rating', icon: 'star' },
   ];
 
   const values = [
     {
       title: 'Customer First',
-      desc: 'Every decision starts with one question: does this make our customer\'s life better?',
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-        </svg>
-      ),
+      desc: "Every decision starts with one question: does this make our customer's life better?",
+      icon: 'favorite',
       color: 'from-red-500 to-pink-600',
     },
     {
       title: 'Radical Transparency',
       desc: 'No hidden fees, no fine print. What you see is exactly what you get.',
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-        </svg>
-      ),
+      icon: 'visibility',
       color: 'from-blue-500 to-indigo-600',
     },
     {
       title: 'Sustainability',
       desc: 'Eco-friendly packaging, carbon-neutral shipping, and a tree planted with every order.',
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
+      icon: 'eco',
       color: 'from-emerald-500 to-teal-600',
     },
     {
       title: 'Obsessive Quality',
       desc: 'We personally test every product before it reaches your doorstep.',
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-      ),
+      icon: 'verified',
       color: 'from-purple-500 to-violet-600',
     },
   ];
@@ -128,7 +205,7 @@ const About = () => {
       name: 'Ashish Gupta',
       role: 'Founder & CEO',
       bio: 'Former product lead at a Fortune 500. Believes great shopping should feel like a conversation, not a transaction.',
-      initials: 'SC',
+      initials: 'AG',
       color: 'from-blue-500 to-indigo-600',
     },
     {
@@ -148,7 +225,7 @@ const About = () => {
     {
       name: 'David Kim',
       role: 'Head of Product',
-      bio: 'Curates every item we sell. If it doesn\'t pass his test, it doesn\'t make the catalog.',
+      bio: "Curates every item we sell. If it doesn't pass his test, it doesn't make the catalog.",
       initials: 'DK',
       color: 'from-purple-500 to-violet-600',
     },
@@ -163,7 +240,7 @@ const About = () => {
         <div className="relative max-w-7xl mx-auto px-4 py-20 text-center">
           <div ref={heroRef}>
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-              <span>✨</span>
+              <Icon name="auto_awesome" size={16} />
               <span>Since 2019</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-5 leading-tight">
@@ -183,7 +260,7 @@ const About = () => {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-3xl rotate-3" />
               <div className="relative bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg">
-                <div className="text-6xl mb-4">💡</div>
+                <Icon name="lightbulb" size={56} className="text-purple-600 dark:text-purple-400 mb-4" />
                 <p className="text-sm text-gray-500 dark:text-gray-400 italic">
                   "The best shopping experiences feel like a friend
                   recommending something they love."
@@ -234,7 +311,7 @@ const About = () => {
               key={i}
               className="bg-white dark:bg-gray-800 rounded-2xl p-6 text-center shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-lg hover:-translate-y-1 transition-all"
             >
-              <div className="text-4xl mb-2">{stat.icon}</div>
+              <Icon name={stat.icon} size={36} filled className="mx-auto mb-2 text-blue-600 dark:text-blue-400" />
               <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 {stat.value}
               </div>
@@ -268,7 +345,7 @@ const About = () => {
               <div
                 className={`w-14 h-14 rounded-xl bg-gradient-to-br ${v.color} text-white flex items-center justify-center mb-4 shadow-md`}
               >
-                {v.icon}
+                <Icon name={v.icon} size={28} filled />
               </div>
               <h3 className="font-bold text-gray-800 dark:text-gray-100 mb-2">
                 {v.title}
@@ -282,7 +359,7 @@ const About = () => {
       </section>
 
       <section className="max-w-5xl mx-auto px-4 mt-20">
-        <div className="text-center mb-12">
+        <div data-journey-heading className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-2">
             Our Journey
           </h2>
@@ -291,8 +368,11 @@ const About = () => {
           </p>
         </div>
 
-        <div ref={timelineRef} className="relative">
-          <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-2 bottom-2 w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 dark:opacity-50" />
+        <div ref={timelineRef} className="relative overflow-hidden pt-0 md:pt-4">
+          <div
+            data-timeline-line
+            className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-2 bottom-2 w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 dark:opacity-50 origin-top"
+          />
 
           <div className="space-y-8 md:space-y-12">
             {milestones.map((m, i) => {
@@ -300,12 +380,17 @@ const About = () => {
               return (
                 <div
                   key={i}
+                  data-milestone
+                  data-side={isLeft ? 'left' : 'right'}
                   className={`relative flex items-start gap-6 md:gap-0 ${
                     isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
                   }`}
                 >
                   <div className={`flex-1 pl-12 md:pl-0 ${isLeft ? 'md:pr-12 md:text-right' : 'md:pl-12'}`}>
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 inline-block text-left max-w-sm hover:shadow-md transition-shadow">
+                    <div
+                      data-milestone-card
+                      className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 inline-block text-left max-w-sm hover:shadow-md transition-shadow"
+                    >
                       <span className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
                         {m.year}
                       </span>
@@ -319,7 +404,10 @@ const About = () => {
                   </div>
 
                   <div className="absolute left-4 md:static md:left-auto md:translate-x-0 -translate-x-1/2 md:-translate-x-0 top-6 md:top-0 md:flex md:items-center md:justify-center">
-                    <div className="relative w-5 h-5 md:w-6 md:h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 border-4 border-white dark:border-gray-900 shadow-md z-10 md:absolute md:left-1/2 md:-translate-x-1/2" />
+                    <div
+                      data-milestone-dot
+                      className="relative w-5 h-5 md:w-6 md:h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 border-4 border-white dark:border-gray-900 shadow-md z-10 md:absolute md:left-1/2 md:-translate-x-1/2"
+                    />
                   </div>
 
                   <div className="hidden md:block flex-1" />

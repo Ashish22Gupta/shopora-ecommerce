@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import Icon from './Icon';
 
 const AddProductModal = ({ isOpen, onClose, onAdd }) => {
   const modalRef = useRef(null);
@@ -104,7 +105,7 @@ const AddProductModal = ({ isOpen, onClose, onAdd }) => {
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-2xl font-bold"
           >
-            &times;
+            <Icon name="close" size={24} />
           </button>
         </div>
 

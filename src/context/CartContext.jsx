@@ -40,22 +40,19 @@ export const CartProvider = ({ children }) => {
     localStorage.setItem('cartItems', JSON.stringify(cartItems));
   }, [cartItems]);
 
-  useEffect(() => {
-    if (coupon) localStorage.setItem('cartCoupon', JSON.stringify(coupon));
-    else localStorage.removeItem('cartCoupon');
-  }, [coupon]);
-
   const addToCart = (product, quantity = 1) => {
+    if (!product || (product.stock ?? 0) <= 0) return; // reject OOS
     setCartItems((prev) => {
       const existing = prev.find((i) => i.id === product.id);
+      const maxStock = product.stock ?? 999;
       if (existing) {
         return prev.map((i) =>
           i.id === product.id
-            ? { ...i, quantity: Math.min(i.quantity + quantity, product.stock || 999) }
+            ? { ...i, quantity: Math.min(i.quantity + quantity, maxStock) }
             : i
         );
       }
-      return [...prev, { ...product, quantity }];
+      return [...prev, { ...product, quantity: Math.min(quantity, maxStock) }];
     });
     setIsCartOpen(true);
   };
@@ -67,9 +64,11 @@ export const CartProvider = ({ children }) => {
   const updateQuantity = (productId, newQuantity) => {
     if (newQuantity < 1) return removeFromCart(productId);
     setCartItems((prev) =>
-      prev.map((i) =>
-        i.id === productId ? { ...i, quantity: newQuantity } : i
-      )
+      prev.map((i) => {
+        if (i.id !== productId) return i;
+        const max = i.stock ?? 999;
+        return { ...i, quantity: Math.min(newQuantity, max) };
+      })
     );
   };
 

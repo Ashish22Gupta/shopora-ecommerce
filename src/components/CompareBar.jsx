@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useCompare } from '../context/CompareContext';
 import { useProducts } from '../context/ProductContext';
+import Icon from './Icon';
 
 const CompareBar = () => {
   const { compareIds, removeCompare } = useCompare();
@@ -27,18 +28,7 @@ const CompareBar = () => {
               className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs"
               aria-label="Remove"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-3 w-3"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={3}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
+              <Icon name="close" size={14} />
             </button>
           </div>
         ))}

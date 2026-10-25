@@ -11,6 +11,7 @@ import ImageGallery from '../components/ImageGallery';
 import { useReviews } from '../context/ReviewContext';
 import ReviewForm from '../components/ReviewForm';
 import { useCoupons } from '../context/CouponContext';
+import Icon from '../components/Icon';
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -39,9 +40,14 @@ const ProductDetails = () => {
   const imageRef = useRef(null);
   const contentRef = useRef(null);
 
+  const [lastProductId, setLastProductId] = useState(product?.id);
+  if (product?.id !== lastProductId) {
+    setLastProductId(product?.id);
+    setQuantity(1);
+  }
+
   useEffect(() => {
     if (product) addRecent(product.id);
-    setQuantity(1);
   }, [product?.id]);
 
   useEffect(() => {
@@ -72,7 +78,7 @@ const ProductDetails = () => {
   if (!product) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 text-center">
-        <div className="text-6xl mb-4">🔍</div>
+        <Icon name="search_off" size={64} className="mb-4 text-gray-300 dark:text-gray-600" />
         <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">
           Product Not Found
         </h2>
@@ -111,15 +117,9 @@ const ProductDetails = () => {
     <div className="w-full max-w-6xl mx-auto px-4 py-12">
       <Link
         to="/products"
-        className="inline-flex items-center text-gray-500 hover:text-blue-600 mb-8 transition"
+        className="inline-flex items-center gap-1 text-gray-500 hover:text-blue-600 mb-8 transition"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
-          <path
-            fillRule="evenodd"
-            d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
-            clipRule="evenodd"
-          />
-        </svg>
+        <Icon name="arrow_back" size={20} />
         Back to Products
       </Link>
 
@@ -185,9 +185,10 @@ const ProductDetails = () => {
               <div className="flex items-center gap-2 bg-gray-50 dark:bg-gray-700 rounded-lg p-1">
                 <button
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-8 h-8 rounded hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center justify-center text-gray-800 dark:text-gray-100 text-lg"
+                  className="w-8 h-8 rounded hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center justify-center text-gray-800 dark:text-gray-100"
+                  aria-label="Decrease quantity"
                 >
-                  −
+                  <Icon name="remove" size={18} />
                 </button>
                 <span className="w-10 text-center font-semibold text-gray-800 dark:text-gray-100">
                   {quantity}
@@ -197,9 +198,10 @@ const ProductDetails = () => {
                     setQuantity((q) => Math.min(product.stock, q + 1))
                   }
                   disabled={quantity >= product.stock}
-                  className="w-8 h-8 rounded hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center justify-center text-gray-800 dark:text-gray-100 text-lg disabled:opacity-40"
+                  className="w-8 h-8 rounded hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center justify-center text-gray-800 dark:text-gray-100 disabled:opacity-40"
+                  aria-label="Increase quantity"
                 >
-                  +
+                  <Icon name="add" size={18} />
                 </button>
               </div>
             </div>
@@ -209,53 +211,59 @@ const ProductDetails = () => {
             <button
               onClick={handleAddToCart}
               disabled={product.stock === 0}
-              className="flex-1 bg-blue-600 text-white px-8 py-3 rounded-xl font-bold text-base hover:bg-blue-700 transition shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 bg-blue-600 text-white px-8 py-3 rounded-xl font-bold text-base hover:bg-blue-700 transition shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {product.stock === 0 ? 'Out of Stock' : '🛒 Add to Cart'}
+              <Icon name="shopping_cart" size={20} />
+              {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
             </button>
             <button
               onClick={handleBuyNow}
               disabled={product.stock === 0}
-              className="flex-1 bg-orange-500 text-white px-8 py-3 rounded-xl font-bold text-base hover:bg-orange-600 transition shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 bg-orange-500 text-white px-8 py-3 rounded-xl font-bold text-base hover:bg-orange-600 transition shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              ⚡ Buy Now
+              <Icon name="bolt" size={20} />
+              Buy Now
             </button>
             <button
               onClick={handleWishlist}
-              className={`px-4 py-3 rounded-xl font-bold text-base transition shadow-md ${
+              className={`px-4 py-3 rounded-xl font-bold text-base transition shadow-md inline-flex items-center justify-center ${
                 saved
                   ? 'bg-red-500 text-white hover:bg-red-600'
                   : 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600'
               }`}
               aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
             >
-              {saved ? '❤️' : '🤍'}
+              <Icon name="favorite" size={22} filled={saved} />
             </button>
           </div>
-        {firstCoupon && (
-          <div className="mt-5 flex items-start gap-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-900/40 rounded-xl p-3">
-            <div className="shrink-0 w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center text-lg">
-              🎁
+
+          {firstCoupon && (
+            <div className="mt-5 flex items-start gap-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-900/40 rounded-xl p-3">
+              <div className="shrink-0 w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center">
+                <Icon name="redeem" size={20} filled />
+              </div>
+              <div className="flex-grow">
+                <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">
+                  Save on this order!
+                </p>
+                <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+                  Use code{' '}
+                  <button
+                    onClick={() => {
+                      navigator.clipboard.writeText(firstCoupon.code);
+                    }}
+                    className="font-mono font-bold bg-white dark:bg-gray-700 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition"
+                  >
+                    {firstCoupon.code}
+                  </button>{' '}
+                  — {firstCoupon.label}.{' '}
+                  <span className="text-amber-700 dark:text-amber-400 font-medium">
+                    Click to copy
+                  </span>
+                </p>
+              </div>
             </div>
-            <div className="flex-grow">
-              <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">
-                Save on this order!
-              </p>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-                Use code{' '}
-                <button
-                  onClick={() => {
-                    navigator.clipboard.writeText(firstCoupon.code);
-                  }}
-                  className="font-mono font-bold bg-white dark:bg-gray-700 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition"
-                >
-                  {firstCoupon.code}
-                </button>{' '}
-                — {firstCoupon.label}. <span className="text-amber-700 dark:text-amber-400 font-medium">Click to copy</span>
-              </p>
-            </div>
-          </div>
-        )}
+          )}
         </div>
       </div>
 

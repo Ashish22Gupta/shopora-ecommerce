@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import Icon from './Icon';
 
 const MESSAGES = [
-  { icon: '🎉', text: 'Use code', code: 'SAVE10', suffix: 'for 10% off your order' },
-  { icon: '🚚', text: 'Use code', code: 'FREESHIP', suffix: 'for free shipping' },
-  { icon: '💰', text: 'Use code', code: 'FLAT50', suffix: 'to get $50 off orders over $100' },
+  { icon: 'celebration', text: 'Use code', code: 'SAVE10', suffix: 'for 10% off your order' },
+  { icon: 'local_shipping', text: 'Use code', code: 'FREESHIP', suffix: 'for free shipping' },
+  { icon: 'sell', text: 'Use code', code: 'FLAT50', suffix: 'to get $50 off orders over $100' },
 ];
 
 const AnnouncementBar = () => {
@@ -21,7 +22,7 @@ const AnnouncementBar = () => {
   return (
     <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-center text-xs sm:text-sm py-2 px-4 transition-all">
       <span className="font-medium">
-        <span className="mr-1">{m.icon}</span>
+        <Icon name={m.icon} size={16} className="mr-1" />
         {m.text}{' '}
         <span className="font-mono font-bold bg-white/20 px-2 py-0.5 rounded tracking-wider">
           {m.code}

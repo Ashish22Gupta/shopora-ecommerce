@@ -1,6 +1,4 @@
-import { useState } from 'react';
-
-const FilterPanel = ({ products, filters, setFilters }) => {
+  const FilterPanel = ({ products, filters, setFilters }) => {
   const maxPrice = Math.max(...products.map((p) => p.price), 100);
   const minPrice = 0;
 

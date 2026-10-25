@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useOrders } from '../context/OrderContext';
 import { useToast } from '../context/ToastContext';
+import Icon from '../components/Icon';
 
 const STEPS = ['Shipping', 'Payment', 'Review'];
 
@@ -37,8 +38,12 @@ const Checkout = () => {
         <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
           Your cart is empty
         </h1>
-        <Link to="/products" className="text-blue-600 hover:underline">
-          Browse products →
+        <Link
+          to="/products"
+          className="inline-flex items-center gap-1 text-blue-600 hover:underline"
+        >
+          Browse products
+          <Icon name="arrow_forward" size={16} />
         </Link>
       </div>
     );
@@ -74,9 +79,11 @@ const Checkout = () => {
     const order = createOrder({
       items: cartItems,
       subtotal: pricing.subtotal,
+      discount: pricing.discount,
       tax: pricing.tax,
       shipping: pricing.shipping,
       total: pricing.total,
+      coupon: coupon?.code || null,
       address,
       payment: {
         method: payment.method,
@@ -104,7 +111,7 @@ const Checkout = () => {
                   : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
               }`}
             >
-              {i < step ? '✓' : i + 1}
+              {i < step ? <Icon name="check" size={16} /> : i + 1}
             </div>
 
             <span
@@ -127,7 +134,6 @@ const Checkout = () => {
           </div>
         ))}
       </div>
-
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2">
@@ -160,18 +166,19 @@ const Checkout = () => {
 
                 <div className="flex gap-3">
                   {[
-                    { id: 'card', label: '💳 Card' },
-                    { id: 'cod', label: '💵 Cash on Delivery' },
+                    { id: 'card', label: 'Card', icon: 'credit_card' },
+                    { id: 'cod', label: 'Cash on Delivery', icon: 'payments' },
                   ].map((m) => (
                     <button
                       key={m.id}
                       onClick={() => setPayment((p) => ({ ...p, method: m.id }))}
-                      className={`flex-1 py-3 rounded-xl border-2 font-semibold transition ${
+                      className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border-2 font-semibold transition ${
                         payment.method === m.id
                           ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
                           : 'border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:border-blue-300'
                       }`}
                     >
+                      <Icon name={m.icon} size={18} />
                       {m.label}
                     </button>
                   ))}
@@ -185,8 +192,9 @@ const Checkout = () => {
                       <Input label="Expiry (MM/YY)" name="expiry" value={payment.expiry} onChange={handlePaymentChange} placeholder="12/26" maxLength={5} />
                       <Input label="CVV" name="cvv" type="password" value={payment.cvv} onChange={handlePaymentChange} placeholder="123" maxLength={4} />
                     </div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      🔒 Demo only — no real payment is processed
+                    <p className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
+                      <Icon name="lock" size={14} />
+                      Demo only — no real payment is processed
                     </p>
                   </div>
                 )}
@@ -210,8 +218,14 @@ const Checkout = () => {
                     <p>{address.line1}</p>
                     <p>{address.city}, {address.state} {address.zip}</p>
                     <p>{address.country}</p>
-                    <p className="mt-2">📧 {address.email}</p>
-                    <p>📞 {address.phone}</p>
+                    <p className="mt-2 flex items-center gap-1.5">
+                      <Icon name="mail" size={14} />
+                      {address.email}
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <Icon name="call" size={14} />
+                      {address.phone}
+                    </p>
                   </div>
                 </div>
 
@@ -219,10 +233,18 @@ const Checkout = () => {
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-3">
                     Payment
                   </h2>
-                  <div className="text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700 p-4 rounded-xl">
-                    {payment.method === 'cod'
-                      ? '💵 Cash on Delivery'
-                      : `💳 Card ending in ${payment.cardNumber.slice(-4) || '••••'}`}
+                  <div className="text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700 p-4 rounded-xl flex items-center gap-2">
+                    {payment.method === 'cod' ? (
+                      <>
+                        <Icon name="payments" size={18} />
+                        Cash on Delivery
+                      </>
+                    ) : (
+                      <>
+                        <Icon name="credit_card" size={18} />
+                        Card ending in {payment.cardNumber.slice(-4) || '••••'}
+                      </>
+                    )}
                   </div>
                 </div>
 
@@ -251,23 +273,26 @@ const Checkout = () => {
               <button
                 onClick={() => setStep((s) => Math.max(0, s - 1))}
                 disabled={step === 0}
-                className="px-6 py-2 rounded-xl font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition disabled:opacity-40"
+                className="inline-flex items-center gap-1 px-6 py-2 rounded-xl font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition disabled:opacity-40"
               >
-                ← Back
+                <Icon name="arrow_back" size={18} />
+                Back
               </button>
               {step < STEPS.length - 1 ? (
                 <button
                   onClick={handleNext}
-                  className="bg-blue-600 text-white px-8 py-2.5 rounded-xl font-bold hover:bg-blue-700 transition shadow-md"
+                  className="inline-flex items-center gap-1 bg-blue-600 text-white px-8 py-2.5 rounded-xl font-bold hover:bg-blue-700 transition shadow-md"
                 >
-                  Continue →
+                  Continue
+                  <Icon name="arrow_forward" size={18} />
                 </button>
               ) : (
                 <button
                   onClick={handlePlaceOrder}
-                  className="bg-green-600 text-white px-8 py-2.5 rounded-xl font-bold hover:bg-green-700 transition shadow-md"
+                  className="inline-flex items-center gap-1 bg-green-600 text-white px-8 py-2.5 rounded-xl font-bold hover:bg-green-700 transition shadow-md"
                 >
-                  Place Order ✓
+                  Place Order
+                  <Icon name="check_circle" size={18} />
                 </button>
               )}
             </div>

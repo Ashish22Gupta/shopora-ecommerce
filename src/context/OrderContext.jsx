@@ -22,14 +22,16 @@ export const OrderProvider = ({ children }) => {
     localStorage.setItem('orders', JSON.stringify(orders));
   }, [orders]);
 
-  const createOrder = ({ items, total, subtotal, tax, shipping, address, payment }) => {
+  const createOrder = ({ items, subtotal, discount = 0, tax, shipping, total, coupon = null, address, payment }) => {
     const order = {
       id: generateOrderId(),
       items,
-      total,
       subtotal,
+      discount,
       tax,
       shipping,
+      total,
+      coupon,
       address,
       payment,
       status: 'Confirmed',
