@@ -231,6 +231,7 @@ const AdminDashboard = () => {
               <ProductCard
                 key={product.id}
                 product={product}
+                showActions={false}
                 onDelete={handleDeleteProduct}
                 onEdit={(p) => setEditingProduct(p)}
               />

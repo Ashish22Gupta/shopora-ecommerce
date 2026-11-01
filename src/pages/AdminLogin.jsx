@@ -35,6 +35,7 @@ const AdminLogin = () => {
         addToast('Welcome back, Admin!', 'success');
         navigate('/admin');
       } else {
+        logout();
         addToast('This account does not have admin access', 'error');
       }
       setIsSubmitting(false);

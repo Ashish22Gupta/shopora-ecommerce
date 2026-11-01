@@ -21,6 +21,7 @@ const Careers = () => {
   const perksRef = useRef(null);
   const jobsRef = useRef(null);
   const processRef = useRef(null);
+  const pillsContainerRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -56,6 +57,26 @@ const Careers = () => {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [applyJob]);
+
+  useEffect(() => {
+    if (!pillsContainerRef.current) return;
+
+    const container = pillsContainerRef.current;
+    const activePill = container.querySelector('[data-active="true"]');
+
+    if (!activePill) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const pillRect = activePill.getBoundingClientRect();
+
+    const scrollLeft =
+      container.scrollLeft +
+      (pillRect.left - containerRect.left) -
+      containerRect.width / 2 +
+      pillRect.width / 2;
+
+    container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+  }, [filter]);
 
   const perks = [
     {
@@ -330,23 +351,30 @@ const Careers = () => {
           </p>
         </div>
 
-        <div className="flex gap-2 flex-wrap justify-center mb-8">
-          {departments.map((d) => (
-            <button
-              key={d}
-              onClick={() => setFilter(d)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${
-                filter === d
-                  ? 'bg-blue-600 text-white border-blue-600 shadow-md'
-                  : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:border-blue-400 hover:text-blue-600'
-              }`}
-            >
-              {d}
-            </button>
-          ))}
+        <div
+          ref={pillsContainerRef}
+          className="flex gap-2 overflow-x-auto pb-2 -mb-2 no-scrollbar scroll-smooth justify-start md:justify-center"
+        >
+          {departments.map((d) => {
+            const active = filter === d;
+            return (
+              <button
+                key={d}
+                data-active={active}
+                onClick={() => setFilter(d)}
+                className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all border ${
+                  active
+                    ? 'bg-blue-600 text-white border-blue-600 shadow-md'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:border-blue-400 hover:text-blue-600'
+                }`}
+              >
+                {d}
+              </button>
+            );
+          })}
         </div>
 
-        <div ref={jobsRef} className="space-y-3">
+        <div ref={jobsRef} className="space-y-3 mt-6">
           {filteredJobs.map((job) => {
             const isExpanded = expandedJob === job.id;
             return (
