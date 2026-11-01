@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
 import Icon from './Icon';
+import { useTheme } from '../context/ThemeContext';
 
 const MobileMenu = ({ isOpen, onClose }) => {
   const drawerRef = useRef(null);
@@ -14,6 +15,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
   const { user, logout } = useAuth();
   const { wishlistIds } = useWishlist();
   const { cartCount, setIsCartOpen } = useCart();
+  const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     if (!drawerRef.current || !backdropRef.current) return;
@@ -208,6 +210,29 @@ const MobileMenu = ({ isOpen, onClose }) => {
               <span>My Profile</span>
             </button>
           )}
+
+          <div className="pt-3 mt-3 border-t border-gray-100 dark:border-gray-700">
+            <button
+              onClick={toggleTheme}
+              className="w-full flex items-center justify-between gap-3 px-5 py-3 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition font-medium"
+            >
+              <span className="flex items-center gap-3">
+                <Icon name={isDark ? 'light_mode' : 'dark_mode'} size={20} />
+                <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+              </span>
+              <span
+                className={`relative w-10 h-5 rounded-full transition-colors ${
+                  isDark ? 'bg-blue-600' : 'bg-gray-300'
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform ${
+                    isDark ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </span>
+            </button>
+          </div>
 
           <div className="pt-3 mt-3 border-t border-gray-100 dark:border-gray-700">
             <p className="px-5 py-2 text-xs uppercase tracking-wider text-gray-400 font-bold">

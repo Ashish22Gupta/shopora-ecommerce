@@ -4,7 +4,7 @@ import { useWishlist } from '../context/WishlistContext';
 import { useCompare } from '../context/CompareContext';
 import Icon from './Icon';
 
-const ProductCard = ({ product, onDelete, onEdit }) => {
+const ProductCard = ({ product, onDelete, onEdit, showActions = true }) => {
   const discount = getDiscount(product);
   const { toggleWishlist, isInWishlist } = useWishlist();
   const saved = isInWishlist(product.id);
@@ -37,50 +37,52 @@ const ProductCard = ({ product, onDelete, onEdit }) => {
             {product.category}
           </span>
 
-          <div className="absolute top-3 right-3 flex flex-col gap-2 items-end z-20">
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                toggleWishlist(product.id);
-              }}
-              className={`w-9 h-9 rounded-full flex items-center justify-center shadow-md transition backdrop-blur-sm ${
-                saved
-                  ? 'bg-red-500 text-white'
-                  : 'bg-white/95 dark:bg-gray-800/95 text-gray-500 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-red-900/30'
-              }`}
-              aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
-            >
-              <Icon name="favorite" size={18} filled={saved} />
-            </button>
+          {showActions && (
+            <div className="absolute top-3 right-3 flex flex-col gap-2 items-end z-20">
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  toggleWishlist(product.id);
+                }}
+                className={`w-9 h-9 rounded-full flex items-center justify-center shadow-md transition backdrop-blur-sm ${
+                  saved
+                    ? 'bg-red-500 text-white'
+                    : 'bg-white/95 dark:bg-gray-800/95 text-gray-500 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-red-900/30'
+                }`}
+                aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
+              >
+                <Icon name="favorite" size={18} filled={saved} />
+              </button>
 
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                if (compareDisabled) return;
-                toggleCompare(product.id);
-              }}
-              disabled={compareDisabled}
-              title={
-                inCompare
-                  ? 'Remove from compare'
-                  : compareDisabled
-                  ? `Max ${MAX_COMPARE} products — remove one to add`
-                  : 'Add to compare'
-              }
-              className={`w-9 h-9 rounded-full flex items-center justify-center shadow-md transition backdrop-blur-sm text-sm font-bold ${
-                inCompare
-                  ? 'bg-blue-600 text-white scale-105'
-                  : compareDisabled
-                  ? 'bg-white/95 dark:bg-gray-800/95 text-gray-300 dark:text-gray-600 cursor-not-allowed opacity-60'
-                  : 'bg-white/95 dark:bg-gray-800/95 text-gray-500 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600'
-              }`}
-              aria-label={inCompare ? 'Remove from compare' : 'Add to compare'}
-            >
-              <Icon name="compare_arrows" size={18} />
-            </button>
-          </div>
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (compareDisabled) return;
+                  toggleCompare(product.id);
+                }}
+                disabled={compareDisabled}
+                title={
+                  inCompare
+                    ? 'Remove from compare'
+                    : compareDisabled
+                    ? `Max ${MAX_COMPARE} products — remove one to add`
+                    : 'Add to compare'
+                }
+                className={`w-9 h-9 rounded-full flex items-center justify-center shadow-md transition backdrop-blur-sm text-sm font-bold ${
+                  inCompare
+                    ? 'bg-blue-600 text-white scale-105'
+                    : compareDisabled
+                    ? 'bg-white/95 dark:bg-gray-800/95 text-gray-300 dark:text-gray-600 cursor-not-allowed opacity-60'
+                    : 'bg-white/95 dark:bg-gray-800/95 text-gray-500 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600'
+                }`}
+                aria-label={inCompare ? 'Remove from compare' : 'Add to compare'}
+              >
+                <Icon name="compare_arrows" size={18} />
+              </button>
+            </div>
+          )}
 
           {discount > 0 && (
             <span className="absolute top-3 left-3 translate-y-8 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-md z-10">

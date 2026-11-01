@@ -2,6 +2,16 @@ import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import Icon from './Icon';
 
+const BADGE_OPTIONS = [
+  { value: '', label: 'No badge' },
+  { value: 'Best Seller', label: 'Best Seller' },
+  { value: 'Trending', label: 'Trending' },
+  { value: 'Deal', label: 'Deal' },
+  { value: 'Top Rated', label: 'Top Rated' },
+  { value: 'Hot', label: 'Hot' },
+  { value: 'Low Stock', label: 'Low Stock' },
+];
+
 const AddProductModal = ({ isOpen, onClose, onAdd }) => {
   const modalRef = useRef(null);
   const backdropRef = useRef(null);
@@ -14,7 +24,10 @@ const AddProductModal = ({ isOpen, onClose, onAdd }) => {
     stock: '',
     image: '',
     description: '',
+    badge: '',
   });
+
+  const [additionalImages, setAdditionalImages] = useState(['']);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -28,21 +41,45 @@ const AddProductModal = ({ isOpen, onClose, onAdd }) => {
         modalRef.current,
         { scale: 0.85, opacity: 0, y: 40 },
         {
-          scale: 1,
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          ease: 'back.out(1.7)',
-          clearProps: 'transform,opacity',
+          scale: 1, opacity: 1, y: 0, duration: 0.4,
+          ease: 'back.out(1.7)', clearProps: 'transform,opacity',
         }
       );
     });
     return () => ctx.revert();
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const scrollY = window.scrollY;
+    document.body.style.top = `-${scrollY}px`;
+    document.body.classList.add('no-scroll');
+    return () => {
+      document.body.classList.remove('no-scroll');
+      document.body.style.top = '';
+      window.scrollTo(0, scrollY);
+    };
+  }, [isOpen]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleAdditionalChange = (index, value) => {
+    setAdditionalImages((prev) => {
+      const next = [...prev];
+      next[index] = value;
+      return next;
+    });
+  };
+
+  const addAdditionalImageField = () => {
+    setAdditionalImages((prev) => [...prev, '']);
+  };
+
+  const removeAdditionalImageField = (index) => {
+    setAdditionalImages((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleSubmit = (e) => {
@@ -53,17 +90,26 @@ const AddProductModal = ({ isOpen, onClose, onAdd }) => {
       ? parseFloat(formData.originalPrice)
       : price;
 
+    const primaryImage = formData.image.trim();
+    const extras = additionalImages
+      .map((u) => (u || '').trim())
+      .filter(Boolean);
+
+    const allImages = primaryImage ? [primaryImage, ...extras] : extras;
+    const uniqueImages = Array.from(new Set(allImages));
+
     const newProduct = {
       name: formData.name.trim(),
       price,
       originalPrice,
       category: formData.category,
       stock: parseInt(formData.stock, 10),
-      image: formData.image.trim() || undefined,
+      image: uniqueImages[0] || undefined,
+      images: uniqueImages,
       description: formData.description.trim(),
+      badge: formData.badge || null,
       rating: 4.0,
       reviewCount: 0,
-      badge: null,
     };
 
     onAdd(newProduct);
@@ -77,7 +123,9 @@ const AddProductModal = ({ isOpen, onClose, onAdd }) => {
       stock: '',
       image: '',
       description: '',
+      badge: '',
     });
+    setAdditionalImages(['']);
   };
 
   if (!isOpen) return null;
@@ -104,6 +152,7 @@ const AddProductModal = ({ isOpen, onClose, onAdd }) => {
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-2xl font-bold"
+            aria-label="Close"
           >
             <Icon name="close" size={24} />
           </button>
@@ -184,7 +233,26 @@ const AddProductModal = ({ isOpen, onClose, onAdd }) => {
           </div>
 
           <div>
-            <label className={labelClass}>Image URL (Optional)</label>
+            <label className={labelClass}>Badge (Optional)</label>
+            <select
+              name="badge"
+              value={formData.badge}
+              onChange={handleChange}
+              className={inputClass}
+            >
+              {BADGE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              Shows on the product card as a colored pill (e.g. "Best Seller", "Deal").
+            </p>
+          </div>
+
+          <div>
+            <label className={labelClass}>Primary Image URL</label>
             <input
               type="url"
               name="image"
@@ -193,6 +261,55 @@ const AddProductModal = ({ isOpen, onClose, onAdd }) => {
               className={inputClass}
               placeholder="https://..."
             />
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              Used as the card thumbnail and the first image in the gallery.
+            </p>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className={labelClass + ' mb-0'}>
+                Additional Images (Optional)
+              </label>
+              <button
+                type="button"
+                onClick={addAdditionalImageField}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                <Icon name="add" size={14} />
+                Add image
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {additionalImages.map((url, index) => (
+                <div key={index} className="flex items-center gap-2">
+                  <input
+                    type="url"
+                    value={url}
+                    onChange={(e) =>
+                      handleAdditionalChange(index, e.target.value)
+                    }
+                    className={inputClass}
+                    placeholder={`Additional image ${index + 1} URL`}
+                  />
+                  {additionalImages.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeAdditionalImageField(index)}
+                      className="shrink-0 w-9 h-9 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 flex items-center justify-center hover:bg-red-100 dark:hover:bg-red-900/40 transition"
+                      aria-label="Remove image"
+                    >
+                      <Icon name="close" size={16} />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              These appear in the ImageGallery on the product page (swipe/click to view).
+            </p>
           </div>
 
           <div>

@@ -144,7 +144,6 @@ const SearchBar = () => {
           </div>
 
           <div className="relative grow flex items-center">
-            <Icon name="search" size={20} className={isFocused ? 'text-blue-500' : 'text-gray-400'} />
             <input
               ref={inputRef}
               type="text"
