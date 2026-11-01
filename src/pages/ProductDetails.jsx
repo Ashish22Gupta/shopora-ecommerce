@@ -46,9 +46,12 @@ const ProductDetails = () => {
     setQuantity(1);
   }
 
+  // useEffect(() => {
+  //   if (product) addRecent(product.id);
+  // }, [product?.id]);
   useEffect(() => {
     if (product) addRecent(product.id);
-  }, [product?.id]);
+  }, [product, addRecent]);
 
   useEffect(() => {
     if (!imageRef.current || !contentRef.current) return;

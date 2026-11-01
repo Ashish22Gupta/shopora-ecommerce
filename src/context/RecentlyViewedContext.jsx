@@ -1,5 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
-
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 const RecentlyViewedContext = createContext();
 export const useRecentlyViewed = () => useContext(RecentlyViewedContext);
 
@@ -18,9 +17,9 @@ export const RecentlyViewedProvider = ({ children }) => {
     localStorage.setItem('recentlyViewed', JSON.stringify(recentIds));
   }, [recentIds]);
 
-  const addRecent = (id) => {
+  const addRecent = useCallback((id) => {
     setRecentIds((prev) => [id, ...prev.filter((x) => x !== id)].slice(0, MAX));
-  };
+  }, []);
 
   return (
     <RecentlyViewedContext.Provider value={{ recentIds, addRecent }}>

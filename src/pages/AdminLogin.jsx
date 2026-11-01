@@ -5,7 +5,7 @@ import { useToast } from '../context/ToastContext';
 import Icon from '../components/Icon';
 
 const AdminLogin = () => {
-  const { login, isAdmin } = useAuth();
+  const { login, isAdmin, logout } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
 

@@ -633,13 +633,19 @@ const CountryCodePicker = ({ countries, value, onChange }) => {
     );
   });
 
-  useEffect(() => {
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
     if (isOpen) {
       setQuery('');
       setHighlight(0);
-      const t = setTimeout(() => searchRef.current?.focus(), 30);
-      return () => clearTimeout(t);
     }
+  }
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const t = setTimeout(() => searchRef.current?.focus(), 30);
+    return () => clearTimeout(t);
   }, [isOpen]);
 
   useEffect(() => {
