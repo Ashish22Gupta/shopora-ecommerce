@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from 'react';
 const CompareContext = createContext();
 export const useCompare = () => useContext(CompareContext);
 
-const MAX_COMPARE = 3;
+const MAX_COMPARE = 10;
 
 export const CompareProvider = ({ children }) => {
   const [compareIds, setCompareIds] = useState([]);
