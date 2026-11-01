@@ -3,6 +3,16 @@ import { useCompare } from '../context/CompareContext';
 import { useProducts } from '../context/ProductContext';
 import Icon from './Icon';
 
+const RemainingBadge = ({ count }) =>
+  count > 0 ? (
+    <div
+      className="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 border-2 border-white dark:border-gray-800 flex items-center justify-center text-xs font-bold text-gray-600 dark:text-gray-300"
+      title={`+${count} more in compare`}
+    >
+      +{count}
+    </div>
+  ) : null;
+
 const CompareBar = () => {
   const { compareIds, removeCompare } = useCompare();
   const { products } = useProducts();
@@ -17,16 +27,6 @@ const CompareBar = () => {
   const visibleDesktop = items.slice(0, 3);
   const remainingMobile = items.length - visibleMobile.length;
   const remainingDesktop = items.length - visibleDesktop.length;
-
-  const RemainingBadge = ({ count }) =>
-    count > 0 ? (
-      <div
-        className="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 border-2 border-white dark:border-gray-800 flex items-center justify-center text-xs font-bold text-gray-600 dark:text-gray-300"
-        title={`+${count} more in compare`}
-      >
-        +{count}
-      </div>
-    ) : null;
 
   return (
     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-800 shadow-2xl rounded-2xl border border-gray-100 dark:border-gray-700 px-4 py-3 flex items-center gap-3 z-40 max-w-2xl">
@@ -74,7 +74,7 @@ const CompareBar = () => {
         to="/compare"
         className="bg-blue-600 text-white font-bold px-5 py-2 rounded-xl hover:bg-blue-700 transition text-sm whitespace-nowrap"
       >
-        Compare ({items.length}) →
+        Compare ({items.length})
       </Link>
     </div>
   );
