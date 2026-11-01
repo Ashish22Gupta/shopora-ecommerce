@@ -7,9 +7,39 @@
 
 @media only screen and (max-width: 768px){
     *{
-      scrollbar-width: thin;
+      scrollbar-width: none;
+    }
+     html, body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
     }
 }
+
+/* To Show Thin Scrollbar on mobile */
+/* @media only screen and (max-width: 768px) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(99, 102, 241, 0.4) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.4);
+    border-radius: 999px;
+    border: none;
+    background-clip: unset;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.6);
+  }
+} */
 
 .dark * {
   scrollbar-color: #6366f1 transparent;
