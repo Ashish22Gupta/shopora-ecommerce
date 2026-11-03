@@ -252,7 +252,7 @@ const MainLayout = () => {
           </div>
         </div>
         <div className="border-t border-gray-100 dark:border-gray-700 py-4 text-center text-xs text-gray-400">
-          © {new Date().getFullYear()} Shopora. Built with React, Tailwind & GSAP.
+          © {new Date().getFullYear()} Shopora. All rights reserved.
         </div>
       </footer>
 
