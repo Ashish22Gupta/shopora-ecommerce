@@ -1,8 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useToast } from '../context/ToastContext';
 import Icon from '../components/Icon';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Careers = () => {
   const { addToast } = useToast();
@@ -14,8 +17,10 @@ const Careers = () => {
     email: '',
     portfolio: '',
     message: '',
+    resume: null,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const fileInputRef = useRef(null);
 
   const heroRef = useRef(null);
   const perksRef = useRef(null);
@@ -25,29 +30,51 @@ const Careers = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const fadeUp = (el, delay = 0, stagger = 0.1) => {
+      if (heroRef.current) {
+        gsap.fromTo(
+          heroRef.current.children,
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.1,
+            duration: 0.6,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      }
+
+      const fadeUpOnScroll = (el, stagger = 0.1) => {
         if (!el) return;
         gsap.fromTo(
           el.children,
-          { y: 30, opacity: 0 },
+          { y: 40, opacity: 0 },
           {
             y: 0,
             opacity: 1,
             stagger,
             duration: 0.6,
             ease: 'power3.out',
-            delay,
             clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse',
+            },
           }
         );
       };
 
-      fadeUp(heroRef.current, 0);
-      fadeUp(perksRef.current, 0.2);
-      fadeUp(jobsRef.current, 0.35);
-      fadeUp(processRef.current, 0.5);
+      fadeUpOnScroll(perksRef.current, 0.08);
+      fadeUpOnScroll(jobsRef.current, 0.06);
+      fadeUpOnScroll(processRef.current, 0.1);
     });
-    return () => ctx.revert();
+
+    return () => {
+      ctx.revert();
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
   }, []);
 
   useEffect(() => {
@@ -56,6 +83,18 @@ const Careers = () => {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
+  }, [applyJob]);
+
+  useEffect(() => {
+    if (!applyJob) return;
+    const scrollY = window.scrollY;
+    document.body.style.top = `-${scrollY}px`;
+    document.body.classList.add('no-scroll');
+    return () => {
+      document.body.classList.remove('no-scroll');
+      document.body.style.top = '';
+      window.scrollTo(0, scrollY);
+    };
   }, [applyJob]);
 
   useEffect(() => {
@@ -261,6 +300,36 @@ const Careers = () => {
   const handleChange = (e) =>
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0] || null;
+    if (!file) {
+      setForm((prev) => ({ ...prev, resume: null }));
+      return;
+    }
+
+    const MAX_MB = 5;
+    if (file.size > MAX_MB * 1024 * 1024) {
+      addToast(`Resume must be under ${MAX_MB} MB`, 'error');
+      e.target.value = '';
+      return;
+    }
+
+    const allowed = ['.pdf', '.doc', '.docx'];
+    const ext = '.' + file.name.split('.').pop().toLowerCase();
+    if (!allowed.includes(ext)) {
+      addToast('Only PDF, DOC, or DOCX files are accepted', 'error');
+      e.target.value = '';
+      return;
+    }
+
+    setForm((prev) => ({ ...prev, resume: file }));
+  };
+
+  const clearResume = () => {
+    setForm((prev) => ({ ...prev, resume: null }));
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
   const handleApply = (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim()) {
@@ -272,10 +341,16 @@ const Careers = () => {
       addToast('Please enter a valid email address', 'error');
       return;
     }
+    if (!form.resume) {
+      addToast('Please upload your resume (PDF, DOC, or DOCX)', 'error');
+      return;
+    }
+
     setIsSubmitting(true);
     setTimeout(() => {
       addToast(`Application submitted for "${applyJob.title}"!`, 'success');
-      setForm({ name: '', email: '', portfolio: '', message: '' });
+      setForm({ name: '', email: '', portfolio: '', message: '', resume: null });
+      if (fileInputRef.current) fileInputRef.current.value = '';
       setApplyJob(null);
       setIsSubmitting(false);
     }, 800);
@@ -615,7 +690,66 @@ const Careers = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Portfolio / Resume URL
+                  Resume <span className="text-red-500">*</span>
+                </label>
+
+                {form.resume ? (
+                  <div className="flex items-center gap-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-900/40 rounded-xl px-4 py-3">
+                    <Icon
+                      name="description"
+                      size={20}
+                      className="text-green-600 dark:text-green-400 shrink-0"
+                    />
+                    <div className="flex-grow min-w-0">
+                      <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 truncate">
+                        {form.resume.name}
+                      </p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        {(form.resume.size / 1024).toFixed(1)} KB
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={clearResume}
+                      className="shrink-0 text-gray-400 hover:text-red-500 transition"
+                      aria-label="Remove resume"
+                    >
+                      <Icon name="close" size={18} />
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                      onChange={handleFileChange}
+                      className="sr-only"
+                      id="resume-upload"
+                    />
+                    <label
+                      htmlFor="resume-upload"
+                      className="flex flex-col items-center justify-center gap-2 w-full px-4 py-6 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl cursor-pointer hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50/30 dark:hover:bg-blue-900/10 transition text-center"
+                    >
+                      <Icon
+                        name="description"
+                        size={28}
+                        className="text-gray-400"
+                      />
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                        Click to upload your resume
+                      </span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">
+                        PDF, DOC, or DOCX · max 5 MB
+                      </span>
+                    </label>
+                  </>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  Portfolio / Website <span className="text-gray-400 font-normal">(optional)</span>
                 </label>
                 <input
                   type="url"
