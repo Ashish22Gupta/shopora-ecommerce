@@ -6,9 +6,10 @@ import Icon from '../components/Icon';
 
 const OrderDetails = () => {
   const { id } = useParams();
-  const { getOrder, cancelOrder } = useOrders();
+  const { getOrder, cancelOrder, getReturnRequestForOrder, cancelReturnRequest } = useOrders();
   const { addToast } = useToast();
   const order = getOrder(id);
+  const returnRequest = getReturnRequestForOrder(id);
 
   if (!order) {
     return (
@@ -59,6 +60,36 @@ const OrderDetails = () => {
         </span>
       </div>
 
+      {returnRequest && (
+        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-900/40 rounded-xl p-4 mb-6">
+          <div className="flex items-center gap-2 mb-2">
+            <Icon name="autorenew" size={18} className="text-blue-600 dark:text-blue-400" />
+            <p className="font-bold text-blue-800 dark:text-blue-300 text-sm">
+              {returnRequest.type === 'replacement'
+                ? 'Replacement Requested'
+                : 'Return Requested'}
+            </p>
+          </div>
+          <p className="text-xs text-blue-700 dark:text-blue-400 mb-2">
+            Status: <strong>{returnRequest.status}</strong> · Requested {new Date(returnRequest.createdAt).toLocaleDateString()}
+          </p>
+            {returnRequest.status === 'Pending Review' && (
+              <button
+                onClick={() => {
+                  if (window.confirm('Cancel this return request?')) {
+                    cancelReturnRequest(returnRequest.id);
+                    addToast('Return request cancelled', 'info');
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 bg-white dark:bg-gray-800 border border-red-200 dark:border-red-900/50 px-3 py-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 hover:border-red-300 dark:hover:border-red-800 transition shadow-sm hover:shadow"
+              >
+                <Icon name="close" size={14} />
+                Cancel request
+              </button>
+            )}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
@@ -96,6 +127,17 @@ const OrderDetails = () => {
                   <span className="font-bold text-gray-800 dark:text-gray-100">
                     ${(item.price * item.quantity).toFixed(2)}
                   </span>
+                  {!returnRequest && order.status !== 'Cancelled' && (
+                    (order.payment.method === 'card' || order.status === 'Delivered') && (
+                      <Link
+                        to={`/orders/${order.id}/return?itemId=${item.id}`}
+                        className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-green-600 flex items-center gap-1"
+                      >
+                        <Icon name="autorenew" size={14} />
+                        Return / Replace
+                      </Link>
+                    )
+                  )}
                 </div>
               ))}
             </div>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Icon from '../components/Icon';
+import ReturnEligibleItems from '../components/ReturnEligibleItems';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -256,6 +257,8 @@ const Returns = () => {
         </div>
       </section>
 
+      <ReturnEligibleItems />
+
       <section className="max-w-7xl mx-auto px-4 mt-16">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">
@@ -266,47 +269,50 @@ const Returns = () => {
           </p>
         </div>
 
-<div ref={stepsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-  <div
-    data-steps-line
-    className="hidden md:block absolute top-14 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-blue-200 via-blue-400 to-blue-200 dark:from-blue-900 dark:via-blue-600 dark:to-blue-900 z-0 origin-left"
-  />
+        <div ref={stepsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+          <div
+            data-steps-line
+            className="hidden md:block absolute top-14 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-blue-200 via-blue-400 to-blue-200 dark:from-blue-900 dark:via-blue-600 dark:to-blue-900 z-0 origin-left"
+          />
 
-  {steps.map((step) => (
-    <div
-      key={step.num}
-      data-step-card
-      className="relative bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700 text-center hover:shadow-lg transition-shadow z-10"
-    >
-      <div
-        data-step-num
-        className="w-14 h-14 mx-auto mb-4 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-lg"
-      >
-        {step.num}
-      </div>
-      <div
-        data-step-icon
-        className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 mb-4"
-      >
-        <Icon name={step.icon} size={26} filled />
-      </div>
-      <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-2">
-        {step.title}
-      </h3>
-      <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-        {step.desc}
-      </p>
-    </div>
-  ))}
-</div>
+          {steps.map((step) => (
+            <div
+              key={step.num}
+              data-step-card
+              className="relative bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700 text-center hover:shadow-lg transition-shadow z-10"
+            >
+              <div
+                data-step-num
+                className="w-14 h-14 mx-auto mb-4 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-lg"
+              >
+                {step.num}
+              </div>
+              <div
+                data-step-icon
+                className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 mb-4"
+              >
+                <Icon name={step.icon} size={26} filled />
+              </div>
+              <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-2">
+                {step.title}
+              </h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                {step.desc}
+              </p>
+            </div>
+          ))}
+        </div>
 
         <div className="text-center mt-8">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+            Already have an order?
+          </p>
           <Link
             to="/orders"
             className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl transition shadow-md hover:shadow-lg"
           >
-            Start a Return
-            <Icon name="arrow_forward" size={20} />
+            <Icon name="autorenew" size={20} />
+            Start Return or Replacement
           </Link>
         </div>
       </section>
