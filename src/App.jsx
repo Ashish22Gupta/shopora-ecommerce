@@ -35,6 +35,7 @@ import About from './pages/About';
 import Careers from './pages/Careers';
 import AdminLogin from './pages/AdminLogin';
 import ProtectedRoute from './components/ProtectedRoute';
+import ReturnRequest from './pages/ReturnRequest';
 
 function App() {
   return (
@@ -61,6 +62,7 @@ function App() {
                                 <Route path="order-success/:id" element={<OrderSuccess />} />
                                 <Route path="orders" element={<Orders />} />
                                 <Route path="orders/:id" element={<OrderDetails />} />
+                                <Route path="orders/:id/return" element={<ReturnRequest />} />
                                 <Route path="wishlist" element={<Wishlist />} />
                                 <Route path="compare" element={<Compare />} />
                                 <Route path="login" element={<Login />} />
