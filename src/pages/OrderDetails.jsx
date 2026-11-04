@@ -109,7 +109,6 @@ const OrderDetails = () => {
                   key={item.id}
                   className="flex gap-4 items-start flex-col sm:flex-row sm:items-center"
                 >
-                  {/* Image — stays put */}
                   <Link to={`/products/${item.id}`} className="shrink-0 self-start">
                     <img
                       src={item.image}
@@ -118,7 +117,6 @@ const OrderDetails = () => {
                     />
                   </Link>
 
-                  {/* Name + qty — grows */}
                   <div className="flex-grow min-w-0 w-full sm:w-auto">
                     <Link
                       to={`/products/${item.id}`}
@@ -131,7 +129,6 @@ const OrderDetails = () => {
                     </p>
                   </div>
 
-                  {/* Price + actions — own row on mobile, inline on ≥sm */}
                   <div className="flex items-center justify-between w-full sm:w-auto sm:justify-end gap-4 shrink-0">
                     <span className="font-bold text-gray-800 dark:text-gray-100">
                       ${(item.price * item.quantity).toFixed(2)}
