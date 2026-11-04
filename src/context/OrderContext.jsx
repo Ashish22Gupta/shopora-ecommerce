@@ -22,6 +22,18 @@ export const OrderProvider = ({ children }) => {
     localStorage.setItem('orders', JSON.stringify(orders));
   }, [orders]);
 
+  const [returnRequests, setReturnRequests] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('returnRequests') || '[]');
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('returnRequests', JSON.stringify(returnRequests));
+  }, [returnRequests]);
+
   const createOrder = ({ items, subtotal, discount = 0, tax, shipping, total, coupon = null, address, payment }) => {
     const order = {
       id: generateOrderId(),
@@ -48,10 +60,45 @@ export const OrderProvider = ({ children }) => {
     );
   };
 
+  const createReturnRequest = ({
+    orderId,
+    itemIds,
+    type,
+    reason,
+    details,
+    refundMethod,
+  }) => {
+    const request = {
+      id: `RET-${Date.now().toString(36).toUpperCase()}`,
+      orderId,
+      itemIds,
+      type,
+      reason,
+      details,
+      refundMethod: type === 'return' ? refundMethod : null,
+      status: 'Pending Review',
+      createdAt: new Date().toISOString(),
+    };
+    setReturnRequests((prev) => [request, ...prev]);
+    return request;
+  };
+
+  const getReturnRequestForOrder = (orderId) =>
+    returnRequests.find(
+      (r) => r.orderId === orderId && r.status !== 'Cancelled'
+    );
+
+  const cancelReturnRequest = (id) => {
+    setReturnRequests((prev) =>
+      prev.map((r) => (r.id === id ? { ...r, status: 'Cancelled' } : r))
+    );
+  };
+
   const getOrder = (id) => orders.find((o) => o.id === id);
 
   return (
-    <OrderContext.Provider value={{ orders, createOrder, getOrder, cancelOrder }}>
+    <OrderContext.Provider
+      value={{orders, createOrder, getOrder, cancelOrder, returnRequests, createReturnRequest, getReturnRequestForOrder, cancelReturnRequest,}}>
       {children}
     </OrderContext.Provider>
   );
