@@ -145,12 +145,14 @@ const ReturnRequest = () => {
       </p>
 
       {isCOD && (
-        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-900/40 rounded-xl p-4 mb-6">
-          <p className="text-sm text-yellow-800 dark:text-yellow-300 flex items-center gap-2">
-            <Icon name="info" size={16} />
-            Since you chose Cash on Delivery, we can only offer <strong>Replacements</strong> at this time.
-          </p>
-        </div>
+         <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-900/40 rounded-xl p-4 mb-6">
+             <p className="text-sm text-blue-800 dark:text-blue-300 flex items-start gap-2">
+               <Icon name="info" size={16} className="mt-0.5 shrink-0" />
+               <span>
+                  You paid with <strong>Cash on Delivery</strong>. Since you haven't been charged online, you can only request a <strong>Replacement</strong>. If you want a refund for a COD order, please contact customer support.
+               </span>
+             </p>
+         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
