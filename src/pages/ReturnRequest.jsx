@@ -1,4 +1,4 @@
-import { useState} from 'react';
+import { useState } from 'react';
 import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import { useOrders } from '../context/OrderContext';
 import { useToast } from '../context/ToastContext';
@@ -30,18 +30,13 @@ const ReturnRequest = () => {
   const navigate = useNavigate();
   const { getOrder, createReturnRequest, getReturnRequestForOrder } = useOrders();
   const { addToast } = useToast();
-
   const order = getOrder(id);
   const preselectedItemId = searchParams.get('itemId');
   const existingRequest = getReturnRequestForOrder(id);
-
-  const isCOD = order?.payment?.method === 'cod';
-
   const initialItems = preselectedItemId 
     ? [preselectedItemId] 
     : (order?.items.length === 1 ? [String(order.items[0].id)] : []);
-
-  const [type, setType] = useState(isCOD ? 'replacement' : 'return');
+  const [type, setType] = useState('return');
   const [selectedItems, setSelectedItems] = useState(initialItems);
   const [reason, setReason] = useState('');
   const [details, setDetails] = useState('');
@@ -111,7 +106,8 @@ const ReturnRequest = () => {
         type,
         reason,
         details,
-        refundMethod: isCOD ? null : refundMethod,
+        // Refund method is now valid for both Card and COD users
+        refundMethod: type === 'return' ? refundMethod : null,
       });
       
       addToast(
@@ -144,17 +140,6 @@ const ReturnRequest = () => {
         Order <span className="font-mono bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded">{order.id}</span>
       </p>
 
-      {isCOD && (
-         <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-900/40 rounded-xl p-4 mb-6">
-             <p className="text-sm text-blue-800 dark:text-blue-300 flex items-start gap-2">
-               <Icon name="info" size={16} className="mt-0.5 shrink-0" />
-               <span>
-                  You paid with <strong>Cash on Delivery</strong>. Since you haven't been charged online, you can only request a <strong>Replacement</strong>. If you want a refund for a COD order, please contact customer support.
-               </span>
-             </p>
-         </div>
-      )}
-
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
           <label className="block text-sm font-bold text-gray-800 dark:text-gray-100 mb-2">
@@ -167,7 +152,7 @@ const ReturnRequest = () => {
                 title: 'Return & Refund',
                 desc: 'Send the item back and get your money refunded.',
                 icon: 'payments',
-                disabled: isCOD,
+                disabled: false, // COD users are now eligible for refunds after delivery
               },
               {
                 id: 'replacement',
@@ -305,7 +290,7 @@ const ReturnRequest = () => {
                   {
                     id: 'original',
                     label: 'Original payment method',
-                    desc: 'Refund in 3-5 business days',
+                    desc: 'Refund in 3-5 business days (for Card or COD)',
                   },
                   {
                     id: 'store_credit',
