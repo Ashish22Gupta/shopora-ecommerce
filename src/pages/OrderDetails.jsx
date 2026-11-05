@@ -28,7 +28,8 @@ const OrderDetails = () => {
     );
   }
 
-  const canCancel = order.status !== 'Cancelled' && order.status !== 'Delivered';
+  const orderAgeInMinutes = (Date.now() - new Date(order.createdAt).getTime()) / (1000 * 60);
+  const canCancel = order.status !== 'Cancelled' && order.status !== 'Delivered' && orderAgeInMinutes < 5;
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-8">
@@ -108,10 +109,7 @@ const OrderDetails = () => {
                 const deliveredDate = order.deliveredAt ? new Date(order.deliveredAt) : new Date(order.createdAt);
                 const daysSinceDelivery = (Date.now() - deliveredDate.getTime()) / (1000 * 60 * 60 * 24);
                 const isWithinReturnWindow = daysSinceDelivery <= 7;
-                const isCard = order.payment.method === 'card';
-                const isCOD = order.payment.method === 'cod';
-                const isDelivered = order.status === 'Delivered' || order.status === 'Confirmed';
-                const canReturn = isWithinReturnWindow && (isCard || (isCOD && isDelivered));
+                const canReturn = isWithinReturnWindow && order.status !== 'Cancelled';
 
                 return (
                   <div key={item.id} className="flex gap-4 items-start flex-col sm:flex-row sm:items-center py-4 border-b border-gray-100 dark:border-gray-700 last:border-0 last:pb-0">
@@ -127,13 +125,13 @@ const OrderDetails = () => {
                         Qty: {item.quantity} × ${item.price}
                       </p>
                     </div>
-
+                    
                     <div className="flex items-center justify-between w-full sm:w-auto sm:justify-end gap-4 shrink-0">
                       <span className="font-bold text-gray-800 dark:text-gray-100">
                         ${(item.price * item.quantity).toFixed(2)}
                       </span>
 
-                      {!returnRequest && order.status !== 'Cancelled' && canReturn && (
+                      {!returnRequest && canReturn && (
                         <Link
                           to={`/orders/${order.id}/return?itemId=${item.id}`}
                           className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-green-600 flex items-center gap-1 whitespace-nowrap"
@@ -143,7 +141,7 @@ const OrderDetails = () => {
                         </Link>
                       )}
                       
-                      {!returnRequest && order.status !== 'Cancelled' && !canReturn && isWithinReturnWindow === false && (
+                      {!returnRequest && order.status !== 'Cancelled' && !canReturn && !isWithinReturnWindow && (
                         <span className="text-[10px] text-gray-400">Return window expired</span>
                       )}
                     </div>
