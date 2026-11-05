@@ -35,23 +35,24 @@ export const OrderProvider = ({ children }) => {
   }, [returnRequests]);
 
   const createOrder = ({ items, subtotal, discount = 0, tax, shipping, total, coupon = null, address, payment }) => {
-    const order = {
-      id: generateOrderId(),
-      items,
-      subtotal,
-      discount,
-      tax,
-      shipping,
-      total,
-      coupon,
-      address,
-      payment,
-      status: 'Confirmed',
-      createdAt: new Date().toISOString(),
-      estimatedDelivery: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
-    };
-    setOrders((prev) => [order, ...prev]);
-    return order;
+   const order = {
+     id: generateOrderId(),
+     items,
+     subtotal,
+     discount,
+     tax,
+     shipping,
+     total,
+     coupon,
+     address,
+     payment,
+     status: 'Confirmed',
+     createdAt: new Date().toISOString(),
+     estimatedDelivery: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+     deliveredAt: new Date().toISOString(), 
+   };
+   setOrders((prev) => [order, ...prev]);
+   return order;
   };
 
   const cancelOrder = (id) => {
