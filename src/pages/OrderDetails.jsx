@@ -28,8 +28,9 @@ const OrderDetails = () => {
     );
   }
 
-  const orderAgeInMinutes = (Date.now() - new Date(order.createdAt).getTime()) / (1000 * 60);
-  const canCancel = order.status !== 'Cancelled' && order.status !== 'Delivered' && orderAgeInMinutes < 5;
+  const hoursSince = (Date.now() - new Date(order.createdAt).getTime()) / (1000 * 60 * 60);
+  const isActuallyDelivered = hoursSince >= 1 || order.status === 'Delivered'; 
+  const canCancel = order.status !== 'Cancelled' && !isActuallyDelivered;
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-8">
@@ -106,10 +107,9 @@ const OrderDetails = () => {
             </h2>
             <div className="space-y-4">
               {order.items.map((item) => {
-                const deliveredDate = order.deliveredAt ? new Date(order.deliveredAt) : new Date(order.createdAt);
-                const daysSinceDelivery = (Date.now() - deliveredDate.getTime()) / (1000 * 60 * 60 * 24);
+                const daysSinceDelivery = hoursSince / 24;
                 const isWithinReturnWindow = daysSinceDelivery <= 7;
-                const canReturn = isWithinReturnWindow && order.status !== 'Cancelled';
+                const canReturn = isActuallyDelivered && isWithinReturnWindow && order.status !== 'Cancelled';
 
                 return (
                   <div key={item.id} className="flex gap-4 items-start flex-col sm:flex-row sm:items-center py-4 border-b border-gray-100 dark:border-gray-700 last:border-0 last:pb-0">
@@ -141,7 +141,7 @@ const OrderDetails = () => {
                         </Link>
                       )}
                       
-                      {!returnRequest && order.status !== 'Cancelled' && !canReturn && !isWithinReturnWindow && (
+                      {!returnRequest && order.status !== 'Cancelled' && !canReturn && isWithinReturnWindow === false && (
                         <span className="text-[10px] text-gray-400">Return window expired</span>
                       )}
                     </div>
