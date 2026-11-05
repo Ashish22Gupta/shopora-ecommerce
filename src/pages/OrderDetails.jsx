@@ -104,39 +104,36 @@ const OrderDetails = () => {
               Items ({order.items.length})
             </h2>
             <div className="space-y-4">
-              {order.items.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex gap-4 items-start flex-col sm:flex-row sm:items-center"
-                >
-                  <Link to={`/products/${item.id}`} className="shrink-0 self-start">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-16 h-16 rounded-lg object-cover"
-                    />
-                  </Link>
+              {order.items.map((item) => {
+                const deliveredDate = order.deliveredAt ? new Date(order.deliveredAt) : new Date(order.createdAt);
+                const daysSinceDelivery = (Date.now() - deliveredDate.getTime()) / (1000 * 60 * 60 * 24);
+                const isWithinReturnWindow = daysSinceDelivery <= 7;
+                const isCard = order.payment.method === 'card';
+                const isCOD = order.payment.method === 'cod';
+                const isDelivered = order.status === 'Delivered' || order.status === 'Confirmed';
+                const canReturn = isWithinReturnWindow && (isCard || (isCOD && isDelivered));
 
-                  <div className="flex-grow min-w-0 w-full sm:w-auto">
-                    <Link
-                      to={`/products/${item.id}`}
-                      className="font-semibold text-gray-800 dark:text-gray-100 hover:text-blue-600 line-clamp-1"
-                    >
-                      {item.name}
+                return (
+                  <div key={item.id} className="flex gap-4 items-start flex-col sm:flex-row sm:items-center py-4 border-b border-gray-100 dark:border-gray-700 last:border-0 last:pb-0">
+                    <Link to={`/products/${item.id}`} className="shrink-0 self-start">
+                      <img src={item.image} alt={item.name} className="w-16 h-16 rounded-lg object-cover" />
                     </Link>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Qty: {item.quantity} × ${item.price}
-                    </p>
-                  </div>
 
-                  <div className="flex items-center justify-between w-full sm:w-auto sm:justify-end gap-4 shrink-0">
-                    <span className="font-bold text-gray-800 dark:text-gray-100">
-                      ${(item.price * item.quantity).toFixed(2)}
-                    </span>
+                    <div className="flex-grow min-w-0 w-full sm:w-auto">
+                      <Link to={`/products/${item.id}`} className="font-semibold text-gray-800 dark:text-gray-100 hover:text-blue-600 line-clamp-1">
+                        {item.name}
+                      </Link>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        Qty: {item.quantity} × ${item.price}
+                      </p>
+                    </div>
 
-                    {!returnRequest &&
-                      order.status !== 'Cancelled' &&
-                      (order.payment.method === 'card' || order.status === 'Delivered') && (
+                    <div className="flex items-center justify-between w-full sm:w-auto sm:justify-end gap-4 shrink-0">
+                      <span className="font-bold text-gray-800 dark:text-gray-100">
+                        ${(item.price * item.quantity).toFixed(2)}
+                      </span>
+
+                      {!returnRequest && order.status !== 'Cancelled' && canReturn && (
                         <Link
                           to={`/orders/${order.id}/return?itemId=${item.id}`}
                           className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-green-600 flex items-center gap-1 whitespace-nowrap"
@@ -145,9 +142,14 @@ const OrderDetails = () => {
                           Return / Replace
                         </Link>
                       )}
+                      
+                      {!returnRequest && order.status !== 'Cancelled' && !canReturn && isWithinReturnWindow === false && (
+                        <span className="text-[10px] text-gray-400">Return window expired</span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
