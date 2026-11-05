@@ -30,12 +30,15 @@ const ReturnRequest = () => {
   const navigate = useNavigate();
   const { getOrder, createReturnRequest, getReturnRequestForOrder } = useOrders();
   const { addToast } = useToast();
+  
   const order = getOrder(id);
   const preselectedItemId = searchParams.get('itemId');
   const existingRequest = getReturnRequestForOrder(id);
+  
   const initialItems = preselectedItemId 
     ? [preselectedItemId] 
     : (order?.items.length === 1 ? [String(order.items[0].id)] : []);
+    
   const [type, setType] = useState('return');
   const [selectedItems, setSelectedItems] = useState(initialItems);
   const [reason, setReason] = useState('');
@@ -51,6 +54,29 @@ const ReturnRequest = () => {
         </h1>
         <Link to="/orders" className="text-blue-600 hover:underline">
           View all orders →
+        </Link>
+      </div>
+    );
+  }
+
+  const hoursSince = (Date.now() - new Date(order.createdAt).getTime()) / (1000 * 60 * 60);
+  const isActuallyDelivered = hoursSince >= 1 || order.status === 'Delivered';
+
+  if (!isActuallyDelivered) {
+    return (
+      <div className="w-full max-w-xl mx-auto px-4 py-20 text-center">
+        <Icon name="local_shipping" size={64} className="mx-auto mb-4 text-blue-500" />
+        <h1 className="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">
+          Product Not Delivered Yet
+        </h1>
+        <p className="text-gray-500 dark:text-gray-400 mb-6">
+          You can only request a return or replacement after the product has been delivered.
+        </p>
+        <Link
+          to={`/orders/${order.id}`}
+          className="inline-block bg-blue-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-blue-700 transition"
+        >
+          Back to Order
         </Link>
       </div>
     );
@@ -106,7 +132,6 @@ const ReturnRequest = () => {
         type,
         reason,
         details,
-        // Refund method is now valid for both Card and COD users
         refundMethod: type === 'return' ? refundMethod : null,
       });
       
@@ -152,7 +177,7 @@ const ReturnRequest = () => {
                 title: 'Return & Refund',
                 desc: 'Send the item back and get your money refunded.',
                 icon: 'payments',
-                disabled: false, // COD users are now eligible for refunds after delivery
+                disabled: false,
               },
               {
                 id: 'replacement',
