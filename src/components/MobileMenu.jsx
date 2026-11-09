@@ -125,7 +125,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
       >
         <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700">
           <div className="flex items-center gap-2">
-            <Icon name="shopping_bag" size={24} className="text-blue-600 dark:text-blue-400" />
+            <Icon name="shopping_bag" size={24} className="text-blue-600 dark:text-blue-400" filled/>
             <span className="text-lg font-bold text-blue-600 dark:text-blue-400">
               Shopora
             </span>
@@ -172,7 +172,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
                 onClick={item.onClick}
                 className={linkClass}
               >
-                <Icon name={item.icon} size={20} />
+                <Icon name={item.icon} size={20} filled/>
                 <span>{item.label}</span>
                 {item.badge > 0 && (
                   <span
@@ -188,7 +188,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
                 onClick={() => handleNavigate(item.path)}
                 className={linkClass}
               >
-                <Icon name={item.icon} size={20} />
+                <Icon name={item.icon} size={20} filled/>
                 <span>{item.label}</span>
                 {item.badge > 0 && (
                   <span
@@ -250,6 +250,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
                   name={categoryIcons[cat] || 'label'}
                   size={20}
                   className="text-gray-400 dark:text-gray-500"
+                  filled
                 />
                 <span>{cat}</span>
               </button>
