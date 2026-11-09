@@ -478,7 +478,7 @@ const Careers = () => {
                         <Icon name="location_on" size={14} /> {job.location}
                       </span>
                       <span className="flex items-center gap-1">
-                        <Icon name="schedule" size={14} /> {job.type}
+                        <Icon name="schedule" size={14} filled/> {job.type}
                       </span>
                       <span className="flex items-center gap-1 font-semibold text-green-600 dark:text-green-400">
                         <Icon name="payments" size={14} /> {job.salary}

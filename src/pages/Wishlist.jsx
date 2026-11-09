@@ -102,7 +102,7 @@ const Wishlist = () => {
                   disabled={product.stock === 0}
                   className="mt-auto inline-flex items-center justify-center gap-1.5 bg-blue-600 text-white font-bold py-2 rounded-xl hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed text-sm"
                 >
-                  <Icon name="shopping_cart" size={16} />
+                  <Icon name="shopping_cart" size={16} filled/>
                   {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
                 </button>
               </div>

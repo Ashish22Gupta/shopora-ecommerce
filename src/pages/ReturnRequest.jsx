@@ -30,15 +30,17 @@ const ReturnRequest = () => {
   const navigate = useNavigate();
   const { getOrder, createReturnRequest, getReturnRequestForOrder } = useOrders();
   const { addToast } = useToast();
-  
+
   const order = getOrder(id);
   const preselectedItemId = searchParams.get('itemId');
   const existingRequest = getReturnRequestForOrder(id);
-  
-  const initialItems = preselectedItemId 
-    ? [preselectedItemId] 
+
+  const [now] = useState(() => Date.now());
+
+  const initialItems = preselectedItemId
+    ? [preselectedItemId]
     : (order?.items.length === 1 ? [String(order.items[0].id)] : []);
-    
+
   const [type, setType] = useState('return');
   const [selectedItems, setSelectedItems] = useState(initialItems);
   const [reason, setReason] = useState('');
@@ -59,7 +61,7 @@ const ReturnRequest = () => {
     );
   }
 
-  const hoursSince = (Date.now() - new Date(order.createdAt).getTime()) / (1000 * 60 * 60);
+  const hoursSince = (now - new Date(order.createdAt).getTime()) / (1000 * 60 * 60);
   const isActuallyDelivered = hoursSince >= 1 || order.status === 'Delivered';
 
   if (!isActuallyDelivered) {
@@ -104,7 +106,7 @@ const ReturnRequest = () => {
 
   const toggleItem = (itemId) => {
     if (order.items.length === 1) return;
-    
+
     setSelectedItems((prev) =>
       prev.includes(itemId)
         ? prev.filter((id) => id !== itemId)
@@ -124,7 +126,7 @@ const ReturnRequest = () => {
     }
 
     setIsSubmitting(true);
-    
+
     setTimeout(() => {
       createReturnRequest({
         orderId: order.id,
@@ -134,14 +136,14 @@ const ReturnRequest = () => {
         details,
         refundMethod: type === 'return' ? refundMethod : null,
       });
-      
+
       addToast(
         type === 'replacement'
           ? 'Replacement request submitted!'
           : 'Return request submitted!',
         'success'
       );
-      
+
       navigate(`/orders/${order.id}`);
       setIsSubmitting(false);
     }, 600);
@@ -231,7 +233,7 @@ const ReturnRequest = () => {
               const itemIdStr = String(item.id);
               const isSelected = selectedItems.includes(itemIdStr);
               const isSingleItem = order.items.length === 1;
-              
+
               return (
                 <label
                   key={item.id}

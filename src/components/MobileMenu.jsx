@@ -206,7 +206,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
               onClick={() => handleNavigate('/profile')}
               className={linkClass}
             >
-              <Icon name="person" size={20} />
+              <Icon name="person" size={20} filled/>
               <span>My Profile</span>
             </button>
           )}
@@ -217,7 +217,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
               className="w-full flex items-center justify-between gap-3 px-5 py-3 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition font-medium"
             >
               <span className="flex items-center gap-3">
-                <Icon name={isDark ? 'light_mode' : 'dark_mode'} size={20} />
+                <Icon name={isDark ? 'light_mode' : 'dark_mode'} size={20} filled/>
                 <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
               </span>
               <span

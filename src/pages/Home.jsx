@@ -272,6 +272,7 @@ const CategoryTiles = () => {
               name={categoryIcons[cat] || 'inventory_2'}
               size={36}
               className="mx-auto mb-2 text-blue-600 dark:text-blue-400"
+              filled
             />
             <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
               {cat}

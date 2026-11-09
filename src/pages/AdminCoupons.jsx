@@ -87,69 +87,71 @@ const AdminCoupons = () => {
       </div>
 
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-        <table className="w-full">
-          <thead className="bg-gray-50 dark:bg-gray-700">
-            <tr className="text-left text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-              <th className="px-5 py-3">Code</th>
-              <th className="px-5 py-3">Label</th>
-              <th className="px-5 py-3">Type</th>
-              <th className="px-5 py-3">Value</th>
-              <th className="px-5 py-3">Status</th>
-              <th className="px-5 py-3 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {Object.values(coupons).map((c) => (
-              <tr
-                key={c.code}
-                className="border-t border-gray-100 dark:border-gray-700 text-sm"
-              >
-                <td className="px-5 py-3 font-mono font-bold text-gray-800 dark:text-gray-100">
-                  {c.code}
-                </td>
-                <td className="px-5 py-3 text-gray-600 dark:text-gray-300">
-                  {c.label}
-                </td>
-                <td className="px-5 py-3 text-gray-600 dark:text-gray-300 capitalize">
-                  {c.type}
-                </td>
-                <td className="px-5 py-3 text-gray-600 dark:text-gray-300">
-                  {c.type === 'percent' ? `${c.value}%` : c.type === 'flat' ? `$${c.value}` : '—'}
-                </td>
-                <td className="px-5 py-3">
-                  <span
-                    className={`text-xs font-bold px-2 py-1 rounded-full ${
-                      c.active
-                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                        : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
-                    }`}
-                  >
-                    {c.active ? 'Active' : 'Inactive'}
-                  </span>
-                </td>
-                <td className="px-5 py-3 text-right space-x-2">
-                  <button
-                    onClick={() => toggleCoupon(c.code)}
-                    className="text-xs font-semibold text-blue-600 hover:underline"
-                  >
-                    {c.active ? 'Disable' : 'Enable'}
-                  </button>
-                  <button
-                    onClick={() => {
-                      if (window.confirm(`Delete coupon ${c.code}?`)) {
-                        deleteCoupon(c.code);
-                        addToast('Coupon deleted', 'success');
-                      }
-                    }}
-                    className="text-xs font-semibold text-red-600 hover:underline"
-                  >
-                    Delete
-                  </button>
-                </td>
+        <div className='overflow-y-scroll'>
+          <table className="w-full">
+            <thead className="bg-gray-50 dark:bg-gray-700">
+              <tr className="text-left text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                <th className="px-5 py-3">Code</th>
+                <th className="px-5 py-3">Label</th>
+                <th className="px-5 py-3">Type</th>
+                <th className="px-5 py-3">Value</th>
+                <th className="px-5 py-3">Status</th>
+                <th className="px-5 py-3 text-center">Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {Object.values(coupons).map((c) => (
+                <tr
+                  key={c.code}
+                  className="border-t border-gray-100 dark:border-gray-700 text-sm"
+                >
+                  <td className="px-5 py-3 font-mono font-bold text-gray-800 dark:text-gray-100">
+                    {c.code}
+                  </td>
+                  <td className="px-5 py-3 text-gray-600 dark:text-gray-300">
+                    {c.label}
+                  </td>
+                  <td className="px-5 py-3 text-gray-600 dark:text-gray-300 capitalize">
+                    {c.type}
+                  </td>
+                  <td className="px-5 py-3 text-gray-600 dark:text-gray-300">
+                    {c.type === 'percent' ? `${c.value}%` : c.type === 'flat' ? `$${c.value}` : '—'}
+                  </td>
+                  <td className="px-5 py-3">
+                    <span
+                      className={`text-xs font-bold px-2 py-1 rounded-full ${
+                        c.active
+                          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                          : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
+                      }`}
+                    >
+                      {c.active ? 'Active' : 'Inactive'}
+                    </span>
+                  </td>
+                  <td className="px-5 py-3 text-center space-x-2 flex justify-center">
+                    <button
+                      onClick={() => toggleCoupon(c.code)}
+                      className="text-xs font-semibold text-blue-600 hover:underline"
+                    >
+                      {c.active ? 'Disable' : 'Enable'}
+                    </button>
+                    <button
+                      onClick={() => {
+                        if (window.confirm(`Delete coupon ${c.code}?`)) {
+                          deleteCoupon(c.code);
+                          addToast('Coupon deleted', 'success');
+                        }
+                      }}
+                      className="text-xs font-semibold text-red-600 hover:underline"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

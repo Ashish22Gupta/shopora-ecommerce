@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useOrders } from '../context/OrderContext';
 import { useToast } from '../context/ToastContext';
@@ -10,6 +11,8 @@ const OrderDetails = () => {
   const { addToast } = useToast();
   const order = getOrder(id);
   const returnRequest = getReturnRequestForOrder(id);
+
+  const [now] = useState(() => Date.now());
 
   if (!order) {
     return (
@@ -28,8 +31,8 @@ const OrderDetails = () => {
     );
   }
 
-  const hoursSince = (Date.now() - new Date(order.createdAt).getTime()) / (1000 * 60 * 60);
-  const isActuallyDelivered = hoursSince >= 1 || order.status === 'Delivered'; 
+  const hoursSince = (now - new Date(order.createdAt).getTime()) / (1000 * 60 * 60);
+  const isActuallyDelivered = hoursSince >= 1 || order.status === 'Delivered';
   const canCancel = order.status !== 'Cancelled' && !isActuallyDelivered;
 
   return (
@@ -125,7 +128,7 @@ const OrderDetails = () => {
                         Qty: {item.quantity} × ${item.price}
                       </p>
                     </div>
-                    
+
                     <div className="flex items-center justify-between w-full sm:w-auto sm:justify-end gap-4 shrink-0">
                       <span className="font-bold text-gray-800 dark:text-gray-100">
                         ${(item.price * item.quantity).toFixed(2)}
@@ -140,7 +143,7 @@ const OrderDetails = () => {
                           Return / Replace
                         </Link>
                       )}
-                      
+
                       {!returnRequest && order.status !== 'Cancelled' && !canReturn && isWithinReturnWindow === false && (
                         <span className="text-[10px] text-gray-400">Return window expired</span>
                       )}
@@ -165,11 +168,11 @@ const OrderDetails = () => {
               </p>
               <p>{order.address.country}</p>
               <p className="mt-3 flex items-center gap-1.5">
-                <Icon name="mail" size={14} />
+                <Icon name="mail" size={14} filled />
                 {order.address.email}
               </p>
               <p className="flex items-center gap-1.5">
-                <Icon name="call" size={14} />
+                <Icon name="call" size={14} filled />
                 {order.address.phone}
               </p>
             </div>
@@ -223,7 +226,7 @@ const OrderDetails = () => {
                 </>
               ) : (
                 <>
-                  <Icon name="credit_card" size={16} />
+                  <Icon name="credit_card" size={16} filled />
                   Card ending {order.payment.last4}
                 </>
               )}

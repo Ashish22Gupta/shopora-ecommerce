@@ -122,7 +122,7 @@ const ProductCard = ({ product, onDelete, onEdit, showActions = true }) => {
               className="w-9 h-9 absolute bottom-14 right-3 flex items-center justify-center bg-blue-500 text-white rounded-full shadow-md hover:bg-blue-600 transition z-10"
               aria-label="Edit product"
             >
-              <Icon name="edit" size={18} />
+              <Icon name="edit" size={18} filled/>
             </button>
           )}
         </div>

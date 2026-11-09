@@ -47,6 +47,7 @@ const Cart = () => {
           name="shopping_cart"
           size={72}
           className="mx-auto mb-6 text-gray-300 dark:text-gray-600"
+          filled
         />
         <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">
           Your cart is empty

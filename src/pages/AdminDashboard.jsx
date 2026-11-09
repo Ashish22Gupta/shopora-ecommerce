@@ -127,7 +127,7 @@ const AdminDashboard = () => {
               to="/admin/coupons"
               className="bg-purple-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-purple-700 transition shadow-md flex items-center gap-2"
             >
-              <Icon name="confirmation_number" size={18} />
+              <Icon name="confirmation_number" size={18} filled/>
               Manage Coupons
             </Link>
             <button

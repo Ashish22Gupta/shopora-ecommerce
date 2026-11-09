@@ -481,11 +481,11 @@ const Checkout = () => {
                     <p>{address.city}, {address.state} {address.zip}</p>
                     <p>{address.country}</p>
                     <p className="mt-2 flex items-center gap-1.5">
-                      <Icon name="mail" size={14} />
+                      <Icon name="mail" size={14} filled/>
                       {address.email}
                     </p>
                     <p className="flex items-center gap-1.5">
-                      <Icon name="call" size={14} />
+                      <Icon name="call" size={14} filled/>
                       {address.phoneCode} {address.phone}
                     </p>
                   </div>
@@ -554,7 +554,7 @@ const Checkout = () => {
                   className="inline-flex items-center gap-1 bg-green-600 text-white px-8 py-2.5 rounded-xl font-bold hover:bg-green-700 transition shadow-md"
                 >
                   Place Order
-                  <Icon name="check_circle" size={18} />
+                  <Icon name="check_circle" size={18} filled/>
                 </button>
               )}
             </div>

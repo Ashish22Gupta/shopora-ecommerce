@@ -70,10 +70,6 @@ const Login = () => {
             Register
           </Link>
         </p>
-
-        <div className="mt-6 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl text-xs text-blue-700 dark:text-blue-300 text-center">
-          <strong>Demo:</strong> demo@Shopora.com / demo123
-        </div>
       </div>
     </div>
   );

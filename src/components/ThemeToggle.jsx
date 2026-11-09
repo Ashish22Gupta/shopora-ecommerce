@@ -32,7 +32,7 @@ const ThemeToggle = () => {
       aria-label="Toggle Dark Mode"
     >
       <span ref={iconRef} className="inline-flex">
-        <Icon name={isDark ? 'light_mode' : 'dark_mode'} size={22} />
+        <Icon name={isDark ? 'light_mode' : 'dark_mode'} size={22} filled/>
       </span>
     </button>
   );

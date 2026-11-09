@@ -22,7 +22,7 @@ const AnnouncementBar = () => {
   return (
     <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-center text-xs sm:text-sm py-2 px-4 transition-all">
       <span className="font-medium">
-        <Icon name={m.icon} size={16} className="mr-1" />
+        <Icon name={m.icon} size={16} className="mr-1" filled/>
         {m.text}{' '}
         <span className="font-mono font-bold bg-white/20 px-2 py-0.5 rounded tracking-wider">
           {m.code}

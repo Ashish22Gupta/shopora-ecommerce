@@ -216,7 +216,7 @@ const ProductDetails = () => {
               disabled={product.stock === 0}
               className="flex-1 inline-flex items-center justify-center gap-1.5 bg-blue-600 text-white px-8 py-3 rounded-xl font-bold text-base hover:bg-blue-700 transition shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Icon name="shopping_cart" size={20} />
+              <Icon name="shopping_cart" size={20} filled/>
               {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
             </button>
             <button
@@ -224,7 +224,7 @@ const ProductDetails = () => {
               disabled={product.stock === 0}
               className="flex-1 inline-flex items-center justify-center gap-1.5 bg-orange-500 text-white px-8 py-3 rounded-xl font-bold text-base hover:bg-orange-600 transition shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Icon name="bolt" size={20} />
+              <Icon name="bolt" size={20} filled/>
               Buy Now
             </button>
             <button

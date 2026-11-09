@@ -85,7 +85,7 @@ const MainLayout = () => {
                   {user.name.charAt(0).toUpperCase()}
                 </div>
               ) : (
-                <Icon name="person" size={24} />
+                <Icon name="person" size={24} filled/>
               )}
             </NavLink>
 
@@ -109,7 +109,7 @@ const MainLayout = () => {
               title="Cart"
               aria-label="Cart"
             >
-              <Icon name="shopping_cart" size={24} />
+              <Icon name="shopping_cart" size={24} filled/>
               {cartCount > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
                   {cartCount}
@@ -151,7 +151,7 @@ const MainLayout = () => {
               Home & Kitchen
             </NavLink>
             <span className="ml-auto text-orange-600 dark:text-orange-400 font-semibold whitespace-nowrap flex items-center gap-1">
-              <Icon name="local_shipping" size={16} />
+              <Icon name="local_shipping" size={16} filled/>
               Free shipping over $50
             </span>
           </div>

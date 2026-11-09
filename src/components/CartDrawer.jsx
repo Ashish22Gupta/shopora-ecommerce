@@ -97,7 +97,7 @@ const CartDrawer = () => {
         <div className="grow overflow-y-auto p-6 space-y-4">
           {cartItems.length === 0 ? (
             <div className="text-center text-gray-400 mt-20">
-              <Icon name="shopping_cart" size={64} className="text-gray-300 dark:text-gray-600" />
+              <Icon name="shopping_cart" size={64} className="text-gray-300 dark:text-gray-600" filled/>
               <p className="text-xl">Your cart is empty</p>
             </div>
           ) : (

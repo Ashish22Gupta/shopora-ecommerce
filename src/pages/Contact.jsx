@@ -96,7 +96,7 @@ const Contact = () => {
 
   const contactMethods = [
     {
-      icon: <Icon name="mail" size={24} />,
+      icon: <Icon name="mail" size={24} filled/>,
       title: 'Email Us',
       value: 'support@shopora.com',
       subtitle: 'We reply within 24 hours',
@@ -105,7 +105,7 @@ const Contact = () => {
       hover: 'hover:border-blue-400 dark:hover:border-blue-500',
     },
     {
-      icon: <Icon name="call" size={24} />,
+      icon: <Icon name="call" size={24} filled/>,
       title: 'Call Us',
       value: '+1 (555) 123-4567',
       subtitle: 'Mon-Fri, 9AM-6PM EST',
@@ -289,7 +289,7 @@ const Contact = () => {
           <div className="lg:col-span-1 space-y-6">
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
               <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
-                <Icon name="location_on" size={20} className="text-blue-500" />
+                <Icon name="location_on" size={20} className="text-blue-500" filled/>
                 Our Office
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -307,7 +307,7 @@ const Contact = () => {
 
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
               <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
-                <Icon name="schedule" size={20} className="text-blue-500" />
+                <Icon name="schedule" size={20} className="text-blue-500" filled/>
                 Business Hours
               </h3>
               <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
