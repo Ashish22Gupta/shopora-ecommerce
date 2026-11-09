@@ -155,7 +155,7 @@ const Shipping = () => {
         <div className="max-w-7xl mx-auto px-4 py-16 text-center">
           <div ref={heroRef}>
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-              <Icon name="local_shipping" size={16} />
+              <Icon name="local_shipping" size={16} filled/>
               <span>Free Shipping Over $50</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">

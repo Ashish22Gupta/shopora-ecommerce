@@ -475,7 +475,7 @@ const Careers = () => {
                     </h3>
                     <div className="flex flex-wrap gap-3 text-xs text-gray-500 dark:text-gray-400">
                       <span className="flex items-center gap-1">
-                        <Icon name="location_on" size={14} /> {job.location}
+                        <Icon name="location_on" size={14} filled/> {job.location}
                       </span>
                       <span className="flex items-center gap-1">
                         <Icon name="schedule" size={14} filled/> {job.type}

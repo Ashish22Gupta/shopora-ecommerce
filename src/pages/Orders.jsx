@@ -8,7 +8,7 @@ const Orders = () => {
   if (orders.length === 0) {
     return (
       <div className="w-full max-w-2xl mx-auto px-4 py-20 text-center">
-        <Icon name="inventory_2" size={72} className="mx-auto mb-6 text-gray-300 dark:text-gray-600" />
+        <Icon name="inventory_2" size={72} className="mx-auto mb-6 text-gray-300 dark:text-gray-600" filled/>
         <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">
           No orders yet
         </h1>
