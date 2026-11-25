@@ -271,7 +271,7 @@ const Checkout = () => {
                     name="fullName"
                     value={address.fullName}
                     onChange={handleAddressChange}
-                    placeholder="John Doe"
+                    placeholder="Enter Your Name"
                     inputMode="text"
                     autoComplete="name"
                     required
@@ -424,7 +424,7 @@ const Checkout = () => {
                       name="cardName"
                       value={payment.cardName}
                       onChange={handlePaymentChange}
-                      placeholder="John Doe"
+                      placeholder="Enter Name on Card"
                       inputMode="text"
                       autoComplete="cc-name"
                       required
