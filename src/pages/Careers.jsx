@@ -668,7 +668,7 @@ const Careers = () => {
                   value={form.name}
                   onChange={handleChange}
                   required
-                  placeholder="John Doe"
+                  placeholder="Yout Full Name"
                   className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl outline-none text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-blue-500"
                 />
               </div>
