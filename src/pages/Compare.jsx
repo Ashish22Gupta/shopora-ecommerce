@@ -131,7 +131,6 @@ const Compare = () => {
     }
   };
 
-  // const emptySlots = Math.max(0, MAX_COMPARE - items.length);
   const emptySlots = items.length < MAX_COMPARE ? 1 : 0;
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-8">
