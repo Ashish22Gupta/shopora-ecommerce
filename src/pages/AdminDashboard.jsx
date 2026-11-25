@@ -130,6 +130,15 @@ const AdminDashboard = () => {
               <Icon name="confirmation_number" size={18} filled/>
               Manage Coupons
             </Link>
+
+            <Link
+              to="/admin/returns"
+              className="bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-emerald-700 transition shadow-md flex items-center gap-2"
+            >
+              <Icon name="autorenew" size={18} />
+              Return Requests
+            </Link>
+
             <button
               onClick={() => {
                 if (

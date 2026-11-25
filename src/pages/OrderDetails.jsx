@@ -7,7 +7,13 @@ import Icon from '../components/Icon';
 
 const OrderDetails = () => {
   const { id } = useParams();
-  const { getOrder, cancelOrder, getReturnRequestForOrder, cancelReturnRequest } = useOrders();
+  const {
+    getOrder,
+    cancelOrder,
+    getReturnRequestForOrder,
+    cancelReturnRequest,
+    RETURN_WINDOW_DAYS,
+  } = useOrders();
   const { addToast } = useToast();
   const order = getOrder(id);
   const returnRequest = getReturnRequestForOrder(id);
@@ -31,9 +37,15 @@ const OrderDetails = () => {
     );
   }
 
-  const hoursSince = (now - new Date(order.createdAt).getTime()) / (1000 * 60 * 60);
-  const isActuallyDelivered = hoursSince >= 1 || order.status === 'Delivered';
-  const canCancel = order.status !== 'Cancelled' && !isActuallyDelivered;
+  const isDelivered = order.status === 'Delivered' && order.deliveredAt;
+  const deliveredDate = order.deliveredAt ? new Date(order.deliveredAt).getTime() : null;
+  const daysSinceDelivery = deliveredDate ? (now - deliveredDate) / (1000 * 60 * 60 * 24) : 0;
+  const isWithinReturnWindow = isDelivered && daysSinceDelivery <= RETURN_WINDOW_DAYS;
+  const isReturnExpired = isDelivered && daysSinceDelivery > RETURN_WINDOW_DAYS;
+
+  const canCancel = order.status !== 'Cancelled' && !isDelivered;
+
+  const canReturn = isWithinReturnWindow && order.status !== 'Cancelled' && !returnRequest;
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-8">
@@ -58,6 +70,8 @@ const OrderDetails = () => {
           className={`text-sm font-bold px-4 py-2 rounded-full ${
             order.status === 'Cancelled'
               ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
+              : order.status === 'Delivered'
+              ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
               : 'bg-green-100 text-green-700 dark:text-green-400'
           }`}
         >
@@ -76,7 +90,8 @@ const OrderDetails = () => {
             </p>
           </div>
           <p className="text-xs text-blue-700 dark:text-blue-400 mb-2">
-            Status: <strong>{returnRequest.status}</strong> · Requested {new Date(returnRequest.createdAt).toLocaleDateString()}
+            Status: <strong>{returnRequest.status}</strong> · Requested{' '}
+            {new Date(returnRequest.createdAt).toLocaleDateString()}
           </p>
           {returnRequest.status === 'Pending Review' && (
             <button
@@ -109,48 +124,48 @@ const OrderDetails = () => {
               Items ({order.items.length})
             </h2>
             <div className="space-y-4">
-              {order.items.map((item) => {
-                const daysSinceDelivery = hoursSince / 24;
-                const isWithinReturnWindow = daysSinceDelivery <= 7;
-                const canReturn = isActuallyDelivered && isWithinReturnWindow && order.status !== 'Cancelled';
+              {order.items.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex gap-4 items-start flex-col sm:flex-row sm:items-center py-4 border-b border-gray-100 dark:border-gray-700 last:border-0 last:pb-0"
+                >
+                  <Link to={`/products/${item.id}`} className="shrink-0 self-start">
+                    <img src={item.image} alt={item.name} className="w-16 h-16 rounded-lg object-cover" />
+                  </Link>
 
-                return (
-                  <div key={item.id} className="flex gap-4 items-start flex-col sm:flex-row sm:items-center py-4 border-b border-gray-100 dark:border-gray-700 last:border-0 last:pb-0">
-                    <Link to={`/products/${item.id}`} className="shrink-0 self-start">
-                      <img src={item.image} alt={item.name} className="w-16 h-16 rounded-lg object-cover" />
+                  <div className="flex-grow min-w-0 w-full sm:w-auto">
+                    <Link
+                      to={`/products/${item.id}`}
+                      className="font-semibold text-gray-800 dark:text-gray-100 hover:text-blue-600 line-clamp-1"
+                    >
+                      {item.name}
                     </Link>
-
-                    <div className="flex-grow min-w-0 w-full sm:w-auto">
-                      <Link to={`/products/${item.id}`} className="font-semibold text-gray-800 dark:text-gray-100 hover:text-blue-600 line-clamp-1">
-                        {item.name}
-                      </Link>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
-                        Qty: {item.quantity} × ${item.price}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between w-full sm:w-auto sm:justify-end gap-4 shrink-0">
-                      <span className="font-bold text-gray-800 dark:text-gray-100">
-                        ${(item.price * item.quantity).toFixed(2)}
-                      </span>
-
-                      {!returnRequest && canReturn && (
-                        <Link
-                          to={`/orders/${order.id}/return?itemId=${item.id}`}
-                          className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-green-600 flex items-center gap-1 whitespace-nowrap"
-                        >
-                          <Icon name="autorenew" size={14} />
-                          Return / Replace
-                        </Link>
-                      )}
-
-                      {!returnRequest && order.status !== 'Cancelled' && !canReturn && isWithinReturnWindow === false && (
-                        <span className="text-[10px] text-gray-400">Return window expired</span>
-                      )}
-                    </div>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      Qty: {item.quantity} × ${item.price}
+                    </p>
                   </div>
-                );
-              })}
+
+                  <div className="flex items-center justify-between w-full sm:w-auto sm:justify-end gap-4 shrink-0">
+                    <span className="font-bold text-gray-800 dark:text-gray-100">
+                      ${(item.price * item.quantity).toFixed(2)}
+                    </span>
+
+                    {canReturn && (
+                      <Link
+                        to={`/orders/${order.id}/return?itemId=${item.id}`}
+                        className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-green-600 flex items-center gap-1 whitespace-nowrap"
+                      >
+                        <Icon name="autorenew" size={14} />
+                        Return / Replace
+                      </Link>
+                    )}
+
+                    {isReturnExpired && (
+                      <span className="text-[10px] text-gray-400">Return window expired</span>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -163,9 +178,7 @@ const OrderDetails = () => {
                 {order.address.fullName}
               </p>
               <p>{order.address.line1}</p>
-              <p>
-                {order.address.city}, {order.address.state} {order.address.zip}
-              </p>
+              <p>{order.address.city}, {order.address.state} {order.address.zip}</p>
               <p>{order.address.country}</p>
               <p className="mt-3 flex items-center gap-1.5">
                 <Icon name="mail" size={14} filled />
@@ -205,6 +218,14 @@ const OrderDetails = () => {
                   {new Date(order.createdAt).toLocaleString()}
                 </p>
               </div>
+              {order.deliveredAt && (
+                <div>
+                  <p className="text-gray-500 dark:text-gray-400">Delivered</p>
+                  <p className="font-medium text-gray-800 dark:text-gray-100">
+                    {new Date(order.deliveredAt).toLocaleString()}
+                  </p>
+                </div>
+              )}
               <div>
                 <p className="text-gray-500 dark:text-gray-400">Estimated delivery</p>
                 <p className="font-medium text-gray-800 dark:text-gray-100">
@@ -244,17 +265,13 @@ const OrderDetails = () => {
               </div>
               {order.discount > 0 && (
                 <div className="flex justify-between text-green-600 dark:text-green-400">
-                  <span>
-                    Discount {order.coupon && `(${order.coupon})`}
-                  </span>
+                  <span>Discount {order.coupon && `(${order.coupon})`}</span>
                   <span>−${order.discount.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between text-gray-600 dark:text-gray-400">
                 <span>Shipping</span>
-                <span>
-                  {order.shipping === 0 ? 'FREE' : `$${order.shipping.toFixed(2)}`}
-                </span>
+                <span>{order.shipping === 0 ? 'FREE' : `$${order.shipping.toFixed(2)}`}</span>
               </div>
               <div className="flex justify-between text-gray-600 dark:text-gray-400">
                 <span>Tax</span>
