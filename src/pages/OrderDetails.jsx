@@ -45,7 +45,7 @@ const OrderDetails = () => {
 
   const canCancel = order.status !== 'Cancelled' && !isDelivered;
 
-  const canReturn = isWithinReturnWindow && order.status !== 'Cancelled' && !returnRequest;
+  const canReturn = isWithinReturnWindow && order.status !== 'Cancelled' && (!returnRequest || returnRequest.status === 'Rejected');
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-8">
@@ -80,19 +80,61 @@ const OrderDetails = () => {
       </div>
 
       {returnRequest && (
-        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-900/40 rounded-xl p-4 mb-6">
+        <div
+          className={`rounded-xl p-4 mb-6 border ${
+            returnRequest.status === 'Rejected'
+              ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-900/40'
+              : 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-900/40'
+          }`}
+        >
           <div className="flex items-center gap-2 mb-2">
-            <Icon name="autorenew" size={18} className="text-blue-600 dark:text-blue-400" />
-            <p className="font-bold text-blue-800 dark:text-blue-300 text-sm">
-              {returnRequest.type === 'replacement'
+            <Icon
+              name={returnRequest.status === 'Rejected' ? 'error' : 'autorenew'}
+              size={18}
+              className={
+                returnRequest.status === 'Rejected'
+                  ? 'text-red-600 dark:text-red-400'
+                  : 'text-blue-600 dark:text-blue-400'
+              }
+              filled={returnRequest.status === 'Rejected'}
+            />
+            <p
+              className={`font-bold text-sm ${
+                returnRequest.status === 'Rejected'
+                  ? 'text-red-800 dark:text-red-300'
+                  : 'text-blue-800 dark:text-blue-300'
+              }`}
+            >
+              {returnRequest.status === 'Rejected'
+                ? `${returnRequest.type === 'replacement' ? 'Replacement' : 'Return'} Request Rejected`
+                : returnRequest.type === 'replacement'
                 ? 'Replacement Requested'
                 : 'Return Requested'}
             </p>
           </div>
-          <p className="text-xs text-blue-700 dark:text-blue-400 mb-2">
+
+          <p
+            className={`text-xs mb-2 ${
+              returnRequest.status === 'Rejected'
+                ? 'text-red-700 dark:text-red-400'
+                : 'text-blue-700 dark:text-blue-400'
+            }`}
+          >
             Status: <strong>{returnRequest.status}</strong> · Requested{' '}
             {new Date(returnRequest.createdAt).toLocaleDateString()}
           </p>
+
+          {returnRequest.status === 'Rejected' && returnRequest.rejectionReason && (
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-3 mt-2 mb-2 border border-red-200 dark:border-red-900/40">
+              <p className="text-xs font-bold text-red-700 dark:text-red-400 mb-1">
+                Reason from admin:
+              </p>
+              <p className="text-sm text-gray-700 dark:text-gray-200">
+                {returnRequest.rejectionReason}
+              </p>
+            </div>
+          )}
+
           {returnRequest.status === 'Pending Review' && (
             <button
               onClick={() => {

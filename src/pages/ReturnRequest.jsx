@@ -34,6 +34,7 @@ const ReturnRequest = () => {
   const order = getOrder(id);
   const preselectedItemId = searchParams.get('itemId');
   const existingRequest = getReturnRequestForOrder(id);
+  const hasActiveRequest = existingRequest && existingRequest.status !== 'Rejected';
 
   const [now] = useState(() => Date.now());
 
@@ -110,15 +111,21 @@ const ReturnRequest = () => {
     );
   }
 
-  if (existingRequest) {
+  if (hasActiveRequest) {
     return (
       <div className="w-full max-w-xl mx-auto px-4 py-20 text-center">
         <Icon name="info" size={64} className="mx-auto mb-4 text-blue-500" />
-        <h1 className="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">A request already exists</h1>
+        <h1 className="text-2xl font-bold mb-3 text-gray-800 dark:text-gray-100">
+          A request already exists
+        </h1>
         <p className="text-gray-500 dark:text-gray-400 mb-6">
-          You have a <strong>{existingRequest.status.toLowerCase()}</strong> {existingRequest.type} request for this order.
+          You have a <strong>{existingRequest.status.toLowerCase()}</strong>{' '}
+          {existingRequest.type} request for this order.
         </p>
-        <Link to={`/orders/${order.id}`} className="inline-block bg-blue-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-blue-700 transition">
+        <Link
+          to={`/orders/${order.id}`}
+          className="inline-block bg-blue-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-blue-700 transition"
+        >
           Back to Order
         </Link>
       </div>
@@ -181,6 +188,25 @@ const ReturnRequest = () => {
           {Math.max(0, Math.ceil(RETURN_WINDOW_DAYS - daysSinceDelivery))} days left
         </span>
       </p>
+
+      {existingRequest && existingRequest.status === 'Rejected' && (
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/40 rounded-xl p-4 mb-6">
+          <div className="flex items-center gap-2 mb-2">
+            <Icon name="error" size={18} className="text-red-600 dark:text-red-400" filled />
+            <p className="font-bold text-red-800 dark:text-red-300 text-sm">
+              Your previous request was rejected
+            </p>
+          </div>
+          {existingRequest.rejectionReason && (
+            <p className="text-sm text-red-700 dark:text-red-400">
+              Reason: <strong>{existingRequest.rejectionReason}</strong>
+            </p>
+          )}
+          <p className="text-xs text-red-600 dark:text-red-400 mt-2">
+            You can submit a new request that addresses the issue above.
+          </p>
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>

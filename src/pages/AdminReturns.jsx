@@ -34,10 +34,29 @@ const AdminReturns = () => {
   const statuses = ['All', 'Pending Review', 'Approved', 'Received', 'Completed', 'Rejected', 'Cancelled'];
 
   const handleAdvance = (request, nextStatus) => {
+    if (nextStatus === 'Rejected') {
+      setRejectTarget(request);
+      setRejectReason('');
+      return;
+    }
     if (!window.confirm(`Mark this request as "${nextStatus}"?`)) return;
     updateReturnRequestStatus(request.id, nextStatus);
     addToast(`Request marked as ${nextStatus}`, 'success');
   };
+
+  const submitRejection = () => {
+    if (!rejectReason.trim()) {
+      addToast('Please provide a reason for rejection', 'error');
+      return;
+    }
+    updateReturnRequestStatus(rejectTarget.id, 'Rejected', rejectReason.trim());
+    addToast('Request rejected', 'info');
+    setRejectTarget(null);
+    setRejectReason('');
+  };
+
+  const [rejectTarget, setRejectTarget] = useState(null);
+  const [rejectReason, setRejectReason] = useState('');
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-8">
@@ -164,6 +183,52 @@ const AdminReturns = () => {
               </div>
             );
           })}
+        </div>
+      )}
+
+      {rejectTarget && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setRejectTarget(null);
+          }}
+        >
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <Icon name="error" size={24} className="text-red-600 dark:text-red-400" filled />
+              <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100">
+                Reject this request?
+              </h3>
+            </div>
+            <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+              The customer will see this reason on their order page. Please be clear and polite.
+            </p>
+            <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
+              Reason for rejection <span className="text-red-500">*</span>
+            </label>
+            <textarea
+              value={rejectReason}
+              onChange={(e) => setRejectReason(e.target.value)}
+              rows="3"
+              placeholder="e.g. Item was not in original condition / Return window has expired / Item is non-returnable"
+              className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl outline-none focus:ring-2 focus:ring-red-500 resize-none text-gray-800 dark:text-gray-100 mb-4"
+            />
+            <div className="flex gap-3">
+              <button
+                onClick={() => setRejectTarget(null)}
+                className="flex-1 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 font-bold py-2.5 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={submitRejection}
+                disabled={!rejectReason.trim()}
+                className="flex-1 bg-red-600 text-white font-bold py-2.5 rounded-xl hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
+              >
+                Reject Request
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
