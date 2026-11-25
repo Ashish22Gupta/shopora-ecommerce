@@ -41,7 +41,7 @@ const ReviewForm = ({ productId }) => {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="John D."
+            placeholder="Ashish G."
             className="w-full px-4 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg outline-none text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-blue-500"
           />
         </div>
