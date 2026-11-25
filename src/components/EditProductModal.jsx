@@ -50,7 +50,6 @@ const EditProductModal = ({ isOpen, onClose, product, onSave }) => {
     return () => ctx.revert();
   }, [isOpen]);
 
-  // ─── Lock background scroll while modal is open ───────────────
   useEffect(() => {
     if (!isOpen) return;
     const scrollY = window.scrollY;
