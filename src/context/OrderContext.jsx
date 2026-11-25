@@ -92,8 +92,7 @@ export const OrderProvider = ({ children }) => {
     returnRequests.find(
       (r) =>
         r.orderId === orderId &&
-        r.status !== 'Cancelled' &&
-        r.status !== 'Rejected'
+        r.status !== 'Cancelled'
     );
 
   const createReturnRequest = ({
@@ -130,10 +129,17 @@ export const OrderProvider = ({ children }) => {
     );
   };
 
-  const updateReturnRequestStatus = (id, status) => {
+  const updateReturnRequestStatus = (id, status, rejectionReason = null) => {
     setReturnRequests((prev) =>
       prev.map((r) =>
-        r.id === id ? { ...r, status, updatedAt: new Date().toISOString() } : r
+        r.id === id
+          ? {
+              ...r,
+              status,
+              updatedAt: new Date().toISOString(),
+              ...(rejectionReason !== null && { rejectionReason }),
+            }
+          : r
       )
     );
   };
