@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 const OrderContext = createContext();
 export const useOrders = () => useContext(OrderContext);
@@ -9,6 +9,9 @@ const generateOrderId = () => {
   return `ORD-${ts}-${rand}`;
 };
 
+const RETURN_WINDOW_DAYS = 7;
+const DELIVERY_STAGE_HOURS = 1;
+
 export const OrderProvider = ({ children }) => {
   const [orders, setOrders] = useState(() => {
     try {
@@ -17,10 +20,6 @@ export const OrderProvider = ({ children }) => {
       return [];
     }
   });
-
-  useEffect(() => {
-    localStorage.setItem('orders', JSON.stringify(orders));
-  }, [orders]);
 
   const [returnRequests, setReturnRequests] = useState(() => {
     try {
@@ -31,28 +30,42 @@ export const OrderProvider = ({ children }) => {
   });
 
   useEffect(() => {
+    localStorage.setItem('orders', JSON.stringify(orders));
+  }, [orders]);
+
+  useEffect(() => {
     localStorage.setItem('returnRequests', JSON.stringify(returnRequests));
   }, [returnRequests]);
 
-  const createOrder = ({ items, subtotal, discount = 0, tax, shipping, total, coupon = null, address, payment }) => {
-   const order = {
-     id: generateOrderId(),
-     items,
-     subtotal,
-     discount,
-     tax,
-     shipping,
-     total,
-     coupon,
-     address,
-     payment,
-     status: 'Confirmed',
-     createdAt: new Date().toISOString(),
-     estimatedDelivery: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
-     deliveredAt: new Date().toISOString(), 
-   };
-   setOrders((prev) => [order, ...prev]);
-   return order;
+  const createOrder = ({
+    items,
+    subtotal,
+    discount = 0,
+    tax,
+    shipping,
+    total,
+    coupon = null,
+    address,
+    payment,
+  }) => {
+    const order = {
+      id: generateOrderId(),
+      items,
+      subtotal,
+      discount,
+      tax,
+      shipping,
+      total,
+      coupon,
+      address,
+      payment,
+      status: 'Confirmed',
+      createdAt: new Date().toISOString(),
+      estimatedDelivery: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+      deliveredAt: null,
+    };
+    setOrders((prev) => [order, ...prev]);
+    return order;
   };
 
   const cancelOrder = (id) => {
@@ -60,6 +73,28 @@ export const OrderProvider = ({ children }) => {
       prev.map((o) => (o.id === id ? { ...o, status: 'Cancelled' } : o))
     );
   };
+
+  const markOrderDelivered = useCallback((orderId) => {
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.id === orderId && o.status !== 'Delivered' && o.status !== 'Cancelled'
+          ? {
+              ...o,
+              status: 'Delivered',
+              deliveredAt: o.deliveredAt || new Date().toISOString(),
+            }
+          : o
+      )
+    );
+  }, []);
+
+  const getReturnRequestForOrder = (orderId) =>
+    returnRequests.find(
+      (r) =>
+        r.orderId === orderId &&
+        r.status !== 'Cancelled' &&
+        r.status !== 'Rejected'
+    );
 
   const createReturnRequest = ({
     orderId,
@@ -79,19 +114,27 @@ export const OrderProvider = ({ children }) => {
       refundMethod: type === 'return' ? refundMethod : null,
       status: 'Pending Review',
       createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     };
     setReturnRequests((prev) => [request, ...prev]);
     return request;
   };
 
-  const getReturnRequestForOrder = (orderId) =>
-    returnRequests.find(
-      (r) => r.orderId === orderId && r.status !== 'Cancelled'
-    );
-
   const cancelReturnRequest = (id) => {
     setReturnRequests((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, status: 'Cancelled' } : r))
+      prev.map((r) =>
+        r.id === id
+          ? { ...r, status: 'Cancelled', updatedAt: new Date().toISOString() }
+          : r
+      )
+    );
+  };
+
+  const updateReturnRequestStatus = (id, status) => {
+    setReturnRequests((prev) =>
+      prev.map((r) =>
+        r.id === id ? { ...r, status, updatedAt: new Date().toISOString() } : r
+      )
     );
   };
 
@@ -99,7 +142,23 @@ export const OrderProvider = ({ children }) => {
 
   return (
     <OrderContext.Provider
-      value={{orders, createOrder, getOrder, cancelOrder, returnRequests, createReturnRequest, getReturnRequestForOrder, cancelReturnRequest,}}>
+      value={{
+        orders,
+        createOrder,
+        getOrder,
+        cancelOrder,
+        markOrderDelivered,
+
+        returnRequests,
+        createReturnRequest,
+        getReturnRequestForOrder,
+        cancelReturnRequest,
+        updateReturnRequestStatus,
+
+        RETURN_WINDOW_DAYS,
+        DELIVERY_STAGE_HOURS,
+      }}
+    >
       {children}
     </OrderContext.Provider>
   );
