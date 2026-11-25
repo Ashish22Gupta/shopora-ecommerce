@@ -36,6 +36,7 @@ import Careers from './pages/Careers';
 import AdminLogin from './pages/AdminLogin';
 import ProtectedRoute from './components/ProtectedRoute';
 import ReturnRequest from './pages/ReturnRequest';
+import AdminReturns from './pages/AdminReturns';
 
 function App() {
   return (
@@ -73,7 +74,12 @@ function App() {
                                 <Route path="shipping" element={<Shipping />} />
                                 <Route path="careers" element={<Careers />} />
                                 <Route path="about" element={<About />} />
-
+                                <Route path="admin/returns" element={
+                                    <ProtectedRoute>
+                                      <AdminReturns/>
+                                    </ProtectedRoute>
+                                  }
+                                />
                                 <Route path="admin/login" element={<AdminLogin />} />
                                 <Route path="admin" 
                                   element={
