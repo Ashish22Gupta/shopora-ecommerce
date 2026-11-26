@@ -43,13 +43,16 @@ Inspired by **Amazon** and **Flipkart** — built entirely on the frontend with 
 
 ### 🌙 Dark Mode
 ![Dark Mode](./public/screenshots/dark-mode.png)
+
+### 🔁 Return Requests (Admin)
+![Admin Returns](./public/screenshots/admin-returns.png)
 -->
 
 ---
 
 ## ✨ Features
 
-### 🛒 Customer-Facing Storefront
+### 🛍️ Customer-Facing Storefront
 
 - **🏠 Homepage** — GSAP-powered hero carousel, category tiles, deals of the day, featured products, recently viewed
 - **📦 Product Catalog** — Grid + filters (category, price range, rating, in-stock, on-sale) + sort dropdown
@@ -63,9 +66,24 @@ Inspired by **Amazon** and **Flipkart** — built entirely on the frontend with 
 - **💳 3-Step Checkout** — Shipping → Payment → Review
 - **📦 Order History** — Track orders, cancel pending orders, live status timeline
 - **🎟️ Coupon Codes** — Apply discount codes (percentage / flat / free shipping)
+- **🔁 Return & Replacement** — Request returns or replacements within 7 days of delivery
 - **🌙 Dark Mode** — Toggle with GSAP sun/moon animation
 - **📱 Fully Responsive** — Mobile slide-in menu, adaptive layouts, custom scrollbars
 - **🎨 GSAP Animations** — Every page has smooth micro-interactions
+
+### 🔁 Return & Replacement Flow (New)
+
+- **7-day window** — Customer can request a return/replacement only after delivery and within 7 days of `deliveredAt`
+- **Two request types** — **Return & Refund** (money back) or **Replacement** (new item) — both available for Card and COD orders after delivery
+- **Multi-item support** — Select one or many items from the same order; single-item orders auto-select the only item
+- **Reason tracking** — Categorized reasons for returns vs replacements
+- **Refund method** — Original payment method or store credit (with 5% bonus) — for Return requests
+- **Status workflow** — `Pending Review → Approved → Received → Completed` (or `Rejected` / `Cancelled`)
+- **Duplicate prevention** — A pending/approved/received request blocks new submissions for the same order
+- **Retry after rejection** — If admin rejects the request, customer can submit a new request (within window) with the previous rejection reason shown at the top of the form
+- **Cancel request** — Customer can cancel a Pending request anytime
+- **Banner system** — Blue banner for active/completed, **red banner** with admin's rejection reason for rejected requests
+- **Expiry indicator** — Live "X days left" counter on the return form
 
 ### 🔐 Admin Panel
 
@@ -73,6 +91,11 @@ Inspired by **Amazon** and **Flipkart** — built entirely on the frontend with 
 - **📊 Dashboard** — Stats cards, revenue chart (Recharts), category distribution
 - **📦 Product CRUD** — Add, edit, delete products with modal forms
 - **🎟️ Coupon Management** — Create, enable/disable, delete discount codes
+- **🔁 Return Requests** — Review, approve, reject, mark received, mark completed
+  - **Rejection modal** — Admin must provide a reason when rejecting (shown to customer)
+  - **Status filters** — Filter by Pending Review / Approved / Received / Completed / Rejected / Cancelled
+  - **Item preview** — See thumbnails of the exact items being returned
+  - **Customer notes** — View the customer's original message
 - **🔄 Reset Products** — Restore default product list with one click
 
 ---
@@ -176,7 +199,7 @@ shopora-ecommerce/
 ├── public/
 │   └── favicon.svg
 ├── src/
-│   ├── components/          # 22 reusable components
+│   ├── components/          # 24 reusable components
 │   │   ├── AddProductModal.jsx
 │   │   ├── AnnouncementBar.jsx
 │   │   ├── CartDrawer.jsx
@@ -184,6 +207,7 @@ shopora-ecommerce/
 │   │   ├── CompareBar.jsx
 │   │   ├── EditProductModal.jsx
 │   │   ├── FilterPanel.jsx
+│   │   ├── Icon.jsx
 │   │   ├── ImageGallery.jsx
 │   │   ├── MobileMenu.jsx
 │   │   ├── OrderTimeline.jsx
@@ -192,6 +216,7 @@ shopora-ecommerce/
 │   │   ├── ProductGrid.jsx
 │   │   ├── ProductSkeleton.jsx
 │   │   ├── ProtectedRoute.jsx
+│   │   ├── ReturnEligibleItems.jsx
 │   │   ├── ReviewForm.jsx
 │   │   ├── ScrollToTop.jsx
 │   │   ├── SearchBar.jsx
@@ -213,11 +238,12 @@ shopora-ecommerce/
 │   │   └── products.js      # 20 mock products
 │   ├── layouts/
 │   │   └── MainLayout.jsx   # Header + Footer + Outlet
-│   ├── pages/               # 22 route pages
+│   ├── pages/               # 24 route pages
 │   │   ├── About.jsx
 │   │   ├── AdminCoupons.jsx
 │   │   ├── AdminDashboard.jsx
 │   │   ├── AdminLogin.jsx
+│   │   ├── AdminReturns.jsx          # NEW: admin return requests
 │   │   ├── Careers.jsx
 │   │   ├── Cart.jsx
 │   │   ├── Checkout.jsx
@@ -233,6 +259,7 @@ shopora-ecommerce/
 │   │   ├── Products.jsx
 │   │   ├── Profile.jsx
 │   │   ├── Register.jsx
+│   │   ├── ReturnRequest.jsx         # NEW: customer return form
 │   │   ├── Returns.jsx
 │   │   ├── Shipping.jsx
 │   │   └── Wishlist.jsx
