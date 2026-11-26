@@ -13,10 +13,6 @@ Inspired by **Amazon** and **Flipkart** — built entirely on the frontend with 
 [![React Router](https://img.shields.io/badge/React_Router-7-CA4245?logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-[![GitHub stars](https://img.shields.io/github/stars/Ashish22Gupta/shopora-ecommerce?style=social)](https://github.com/Ashish22Gupta/shopora-ecommerce/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/Ashish22Gupta/shopora-ecommerce?style=social)](https://github.com/Ashish22Gupta/shopora-ecommerce/network/members)
-[![GitHub last commit](https://img.shields.io/github/last-commit/Ashish22Gupta/shopora-ecommerce)](https://github.com/Ashish22Gupta/shopora-ecommerce/commits/main)
-
 </div>
 
 ---
