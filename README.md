@@ -6,42 +6,24 @@
 
 Inspired by **Amazon** and **Flipkart** — built entirely on the frontend with localStorage persistence.
 
+> ⚠️ **DISCLAIMER:** This is a **personal learning project**, built as a portfolio piece to practice and demonstrate my skills. It is a **frontend-only e-commerce demo** — no real payments, no backend, and no real customer data. All products, orders, returns, and accounts are simulated and stored in your browser's `localStorage`. This is **NOT** affiliated with Amazon, Flipkart, or any commercial marketplace.
+
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![GSAP](https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock&logoColor=white)](https://gsap.com/)
 [![React Router](https://img.shields.io/badge/React_Router-7-CA4245?logo=reactrouter&logoColor=white)](https://reactrouter.com/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-shopora--shopping.netlify.app-00C7B7?logo=netlify&logoColor=white)](https://shopora-shopping.netlify.app)
+[![GitHub](https://img.shields.io/badge/GitHub-Ashish22Gupta%2Fshopora--ecommerce-181717?logo=github)](https://github.com/Ashish22Gupta/shopora-ecommerce)
 
 </div>
 
 ---
 
-## 📸 Screenshots
+## 🔗 Links
 
-> **Coming soon** — add your own screenshots in `public/screenshots/` and uncomment the code below:
-
-<!--
-### 🏠 Homepage
-![Homepage](./public/screenshots/homepage.png)
-
-### 🛒 Product Grid & Filters
-![Products](./public/screenshots/products.png)
-
-### 📦 Product Details
-![Product Details](./public/screenshots/product-details.png)
-
-### 🛍️ Cart & Checkout
-![Cart](./public/screenshots/cart.png)
-
-### 🔐 Admin Dashboard
-![Admin](./public/screenshots/admin.png)
-
-### 🌙 Dark Mode
-![Dark Mode](./public/screenshots/dark-mode.png)
-
-### 🔁 Return Requests (Admin)
-![Admin Returns](./public/screenshots/admin-returns.png)
--->
+- **Live Demo:** [shopora-shopping.netlify.app](https://shopora-shopping.netlify.app)
+- **Source Code:** [github.com/Ashish22Gupta/shopora-ecommerce](https://github.com/Ashish22Gupta/shopora-ecommerce)
 
 ---
 
@@ -238,7 +220,7 @@ shopora-ecommerce/
 │   │   ├── AdminCoupons.jsx
 │   │   ├── AdminDashboard.jsx
 │   │   ├── AdminLogin.jsx
-│   │   ├── AdminReturns.jsx          # NEW: admin return requests
+│   │   ├── AdminReturns.jsx
 │   │   ├── Careers.jsx
 │   │   ├── Cart.jsx
 │   │   ├── Checkout.jsx
@@ -401,8 +383,6 @@ This is a personal learning project, but suggestions and PRs are welcome!
 <div align="center">
 
 ### ⭐ If you found this project helpful, please give it a star!
-
-**Built with ❤️ by Ashish Gupta**
 
 © 2026 Shopora. All rights reserved.
 
